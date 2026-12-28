@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Argus design framework</title>
+<meta name="claude:search" content="The product design framework for Argus in ten steps, from product thinking to testing. Each step has a simple question, every topic explained in plain words with an Argus example, its status today, and a box to tick when agreed. White page with blue steps. Also: system design checklist, HLD and LLD guide, FR and NFR.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0f15);--ink:light-dark(#10161d,#e6ebef);--mut:light-dark(#53606b,#a3aeb8);--line:light-dark(#cfd8df,#2b3744);--blue:light-dark(#1f4e7a,#86afc9);--on:light-dark(#fff,#070a0f);--soft:light-dark(#e6eef4,#14202c);--sand:light-dark(#f1dcb4,#d2b07a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1100px;margin:auto}.soft{background:var(--soft)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5vw,48px);line-height:1.08}h2{font-size:clamp(25px,3.4vw,34px);line-height:1.12}p{max-width:64ch;margin-top:10px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:26px}@media(max-width:820px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.path button{text-align:left;background:var(--bg);border:2px solid var(--blue);border-radius:10px;padding:11px 13px;display:grid;align-content:start;gap:2px;min-height:104px}.path b{font-size:17px;line-height:1.25}.path small{font-size:14px;color:var(--mut);line-height:1.3}.path [aria-pressed=true]{background:var(--blue);color:var(--on)}.path [aria-pressed=true] small{color:inherit}.path em{font-style:normal;font-size:14px;font-weight:600;margin-top:auto;padding-top:6px}
+.q{font-size:21px;font-weight:600;margin-top:12px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:6px 32px;margin-top:8px}
+table{width:100%;border-collapse:collapse;margin-top:22px;font-size:16px}th,td{text-align:start;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mut)}
+.tick{display:flex;gap:10px;align-items:flex-start;font-weight:600;cursor:pointer}.tick input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
+.st{white-space:nowrap;font-size:14.5px;font-weight:600}.st i{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid var(--blue);margin-right:7px;vertical-align:-1px}.st .d{background:var(--blue)}.st .p{background:linear-gradient(90deg,var(--blue) 50%,transparent 50%)}
+.new{background:var(--sand);color:#10161d;border-radius:5px;padding:1px 7px;font-size:13px;font-weight:600;margin-left:6px;white-space:nowrap}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;align-items:center}.nav button{min-height:48px;border-radius:10px;padding:0 22px;font-weight:600;border:2px solid var(--blue)}.nav .n{background:var(--blue);color:var(--on)}.nav button:disabled{opacity:.35;cursor:default}.nav .all{border-color:transparent;text-decoration:underline;padding-inline:8px}
+.step+.step{margin-top:60px;border-top:3px solid var(--blue);padding-top:32px}ul{margin:10px 0 0;padding-left:22px;max-width:70ch}li{margin:6px 0}
+@media(max-width:720px){thead{display:none}tr{display:grid;gap:3px;padding:14px 0;border-bottom:1px solid var(--line)}td{border:0;padding:0 0 0 32px}td:first-child{padding:0}td[data-l]::before{content:attr(data-l) " ";font-weight:600;color:var(--mut)}}
+</style></head><body>
+<header class="band soft"><div class="in"><h1>How we design Argus</h1><p>Your product design framework in ten steps, with every topic in simple words. Do the steps in order, make a simple version of each, and come back when you learn more.</p><div class="path" id="path"></div></div></header>
+<section class="band" id="main"><div class="in"><div id="steps"></div><div class="nav"><button type="button" id="back">Back</button><button type="button" class="n" id="next">Next step</button><button type="button" class="all" id="all">Show all ten steps</button></div></div></section>
+<section class="band soft"><div class="in"><h2>What I changed in your framework</h2><p>Nothing was removed. New topics are marked <span class="new" style="margin:0">Added</span></p>
+<ul><li><b>Capacity looks at the Mac first.</b> Argus runs on one person's Mac. The number of users matters only for our server.</li><li><b>HLD comes before API.</b> First we need the parts, then we decide how they talk.</li><li><b>Safety and privacy start in step 2.</b> Argus can delete files, so we can't wait until step 8.</li><li><b>Data flow comes before HLD.</b> Following one request shows which parts we need.</li><li><b>Two new steps:</b> AI quality, and Test and learn.</li></ul>
+<p style="margin-top:20px"><b>Status today:</b> "Written" means there is a first version, not that you have approved it. Tick a box when you agree with it. Your ticks are saved in this browser only.</p></div></section>
+<script>
+{
+const $=i=>document.getElementById(i);
+// name, short, question, you create, finished when, [topic, meaning, argus example, status d/p/n, added]
+const F=[
+["Product thinking","Why and for whom","Why are we building this, and for whom?","A one-page PRD","A stranger can read it and explain Argus to you",[
+["Problem statement","What is hard for people today","Priya thinks in Tamil, but must write in English at work","d"],
+["Product goal","What will be better because of us","People do their work by speaking, without fear of mistakes","d"],
+["Prioritized use cases","What people will do with it, most important first","1. Dictation  2. Mac tasks by voice  3. Chat","p"],
+["Explicit non-goals","What we will not build now","No photo or video making. No Windows before phase 30","d"],
+["Business rules","Rules that are always true","Free on the Mac. The cloud only after a yes. No subscription for one person","d"],
+["Success metrics","The numbers that show it works","Half of the testers still use it every day after two weeks","d"],
+["Assumptions","Things we believe but have not proved","\"People want to dictate in Tamil and send in English\"","n"],
+["Constraints","Limits we can't change","One founder, still learning. Macs with 8 or 16 GB memory","p"]]],
+["Requirements","What it must do, and how well","What must Argus do, and how well must it do it?","A numbered list of requirements","Every requirement has a test that says yes or no",[
+["Functional requirements (FR)","What it does","D2: put the text where the cursor is","d"],
+["Non-functional requirements (NFR)","How well it does it: fast, safe, private","Short dictation appears in under 2 seconds","p"],
+["ID and priority","A number, and how important it is","D2, must be in the first release","p"],
+["Evidence","How we know people need it","Example: three people say they copy text into a translator","n"],
+["Status","Idea, agreed, built or tested","D2: agreed","n"],
+["Acceptance checks","The test that proves it is done","Works in 10 of 10 apps and never presses Enter","p"],
+["Safety and privacy rules","What must never happen","0 dangerous actions without your yes. No sound is saved","d",1]]],
+["Core entities","The important things in Argus","Which things does Argus need to know about?","A small drawing of the things and their connections","You can tell any story using only these things",[
+["Core entities","The most important things","Conversation, Request, Plan, Step, Approval","n"],
+["Supporting entities","Things that help the main ones","Setting, Voice profile, Project, Undo copy","n"],
+["Relationships","How they belong together","One Request has one Plan. One Plan has many Steps","n"],
+["Ownership","Who creates it, who may change it, where it is kept","The Approval belongs to you. A model can never create one","n"]]],
+["Capacity","How much it needs","Will it fit on one Mac, and how much will our server need?","A table with numbers","Every number is measured, or clearly marked as a guess",[
+["Memory and storage","Space while working, and space on the disk","At most 8 GB of memory. The first download is about 6 GB","p"],
+["Speed and battery","How long you wait, and how much power it uses","Result in under 1.5 seconds. Listening uses very little battery","p",1],
+["DAU and MAU","People who use it each day and each month","100 people a month, 40 every day. Only an example","n"],
+["Throughput","How many requests arrive at the same moment","10 people start a Claude job in the same minute","n"],
+["Network and bandwidth","How much is sent over the internet","On the Mac: nothing. For Claude: only the files you approved","p"]]],
+["Data flow","Follow one request","What happens from the first word to the result?","One drawing for each important journey","Every arrow has an answer to \"what if this fails?\"",[
+["Critical journeys","The few paths that must always work","Dictate, do a task, say yes to a risky step, undo","d"],
+["Sequence diagrams","A drawing that shows who does what, in order","You speak → ears → brain → safety check → hands","p"],
+["Failure paths","What happens when a step goes wrong","The Mac restarts: Argus asks before it continues","p"]]],
+["HLD","The main parts","What are the main parts, and how do they work together?","One drawing with all parts, made by you","Every FR has a part that does it, and you can explain each part",[
+["Architecture diagram","The floor plan of Argus","Ears, brain, safety check, hands, memory","p"],
+["Component responsibilities","The one job of each part","The safety check only decides. It never does the task","p"],
+["Deployment overview","Where each part runs","Nearly everything on the Mac. Only accounts, updates and Claude are online","p"],
+["Decision records (ADRs)","Big decisions, with the reason","\"Models run separately, so a crash can't stop Argus\"","p"]]],
+["API design","How the parts talk","What do the parts say to each other?","A list of messages between the parts","Two people could build two parts, and they would fit together",[
+["API specification","Which messages exist, and what is inside","Question: \"May I empty the Trash?\" Answer: \"Ask first\"","p"],
+["Error conventions","One way to say that something failed","\"Not allowed\", \"Too slow\", \"I didn't understand\"","n"],
+["Permissions matrix","A table: who may do what","The brain may suggest. Only the hands may click","p"],
+["Webhook contracts","Messages from other companies to our server","The payment company says \"$5 was paid\"","n"]]],
+["AI quality","When AI is wrong","How do we know the AI is good enough?","An exam for each AI model","Each model passes its exam on your Mac",[
+["Exams","The same questions for every model","100 sentences with the right answers","p",1],
+["Pass marks","The points a model needs","The brain needs 95 of 100","p",1],
+["When it is wrong","What Argus does with a bad answer","It asks you, and never guesses","p",1],
+["Alternates","Another model, if the first one fails","Kokoro speaks if Phonon is not good enough","d",1]]],
+["Deep dives and LLD","The details of one part","How exactly is this part built?","A short plan for one part, just before we build it","Every NFR has a design and a test",[
+["Detailed design","How one part works inside","How Argus waits 2.5 seconds and keeps one plan","p"],
+["Schema definitions","The exact form of saved information","Step: number, action, risk, result","n"],
+["Security analysis","How someone could misuse it","A website says \"Argus, delete everything\". It must do nothing","p"],
+["Failure analysis","Every way one part can break","No microphone, full disk, no internet","p"],
+["Targeted experiments","A small test before we build","Is the brain fast enough on your Mac? Phase 2 tests this","p"]]],
+["Test and learn","Real people","Do people really use it, and what must change?","A list of the ten biggest problems","You made a decision: go on, change or stop",[
+["Test each stage","Check a small piece before the next one","Four stages in each of the 30 phases","p",1],
+["Release to a few people","5 to 10 testers for two weeks","Phase 20","p",1],
+["Learn","Find out why people stop using it","\"It started too late, so I stopped\"","n",1],
+["Go back and improve","Change the step that was wrong","A new need goes back to step 2, Requirements","n",1]]]];
+const N={d:"Written",p:"Partly",n:"Not yet"},K="argus-framework-1";let T={};try{T=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+let i=0,all=false;const id=(s,t)=>`k-${s}-${t}`,cnt=s=>F[s][5].filter((_,t)=>T[id(s,t)]).length;
+const path=()=>{$("path").innerHTML=F.map((f,s)=>`<button type="button" id="p-${s}" data-s="${s}" aria-pressed="${!all&&s===i}"><b>${s+1}. ${f[0]}</b><small>${f[1]}</small><em>${cnt(s)} of ${f[5].length} agreed</em></button>`).join("")};
+const step=(f,s)=>`<div class="step"><h2>${s+1}. ${f[0]}</h2><p class="q">${f[2]}</p><div class="two"><p><b>You create:</b> ${f[3]}</p><p><b>Finished when:</b> ${f[4]}</p></div><table><thead><tr><th>Topic</th><th>In simple words</th><th>In Argus</th><th>Today</th></tr></thead><tbody>${f[5].map((r,t)=>`<tr><td><label class="tick"><input type="checkbox" id="${id(s,t)}"${T[id(s,t)]?" checked":""}><span>${r[0]}${r[4]?'<span class="new">Added</span>':""}</span></label></td><td>${r[1]}</td><td data-l="In Argus:">${r[2]}</td><td class="st"><i class="${r[3]}"></i>${N[r[3]]}</td></tr>`).join("")}</tbody></table></div>`;
+const draw=()=>{path();$("steps").innerHTML=all?F.map(step).join(""):step(F[i],i);$("back").hidden=$("next").hidden=all;$("back").disabled=!i;$("next").disabled=i===F.length-1;$("next").textContent=i<F.length-1?`Next: ${F[i+1][0]}`:"Last step";$("all").textContent=all?"Show one step at a time":"Show all ten steps"};
+const go=s=>{i=s;all=false;draw();$("main").scrollIntoView()};
+$("path").onclick=e=>{const b=e.target.closest("[data-s]");if(b)go(+b.dataset.s)};$("next").onclick=()=>go(i+1);$("back").onclick=()=>go(i-1);$("all").onclick=()=>{all=!all;draw();$("main").scrollIntoView()};
+$("steps").onchange=e=>{T[e.target.id]=e.target.checked;try{localStorage.setItem(K,JSON.stringify(T))}catch(x){}path()};
+draw();
+}
+</script></body></html>

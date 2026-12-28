@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Argus app flow</title>
+<meta name="claude:search" content="The complete user flow of Argus, an AI agent for the Mac, told as nine short stories with drawn screens: first start, dictation, voice commands, saying yes to risky steps, chat, fixing a bug, building an app, problems and settings. Pick a story and click through its screens. Also: user journey, app walkthrough, wireframes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0f15);--ink:light-dark(#10161d,#e6ebef);--mut:light-dark(#53606b,#a3aeb8);--line:light-dark(#cfd8df,#2b3744);--blue:light-dark(#1f4e7a,#86afc9);--on:light-dark(#fff,#070a0f);--soft:light-dark(#e6eef4,#14202c);--sand:light-dark(#f1dcb4,#d2b07a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1080px;margin:auto}.soft{background:var(--soft)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5vw,48px);line-height:1.08}h2{font-size:clamp(25px,3.4vw,34px);line-height:1.12}p{max-width:62ch;margin-top:10px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* map */
+.start{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:26px}.b{display:block;width:100%;text-align:center;background:var(--bg);border:2px solid var(--blue);border-radius:10px;padding:11px 12px;font-weight:600;font-size:16px;line-height:1.25}.start .b{width:auto;padding-inline:20px}.b.f{background:var(--blue);color:var(--on)}button.b:hover{text-decoration:underline}.b.q{background:var(--sand);border-color:var(--sand);color:#10161d}
+.ar{color:var(--blue);font-weight:700;font-size:20px;text-align:center;line-height:1.25}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:16px}
+@media(max-width:640px){.three{grid-template-columns:minmax(0,1fr);gap:34px}}
+/* player */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.tabs button{border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:500;font-size:16px;background:var(--bg)}.tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.who{margin-top:22px;font-size:18px}.steps{margin-top:18px}.cap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin-top:16px;align-items:start}.num{background:var(--blue);color:var(--on);border-radius:8px;padding:3px 11px;font-weight:600;font-size:16px}.cap h3{font-size:21px;line-height:1.3}.cap p{grid-column:2;margin:0}.bad{grid-column:2;border-left:4px solid var(--sand);padding-left:12px;margin-top:8px!important;color:var(--mut)}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}.nav button{min-height:48px;border-radius:10px;padding:0 22px;font-weight:600;border:2px solid var(--blue)}.nav .next{background:var(--blue);color:var(--on)}.nav button:disabled{opacity:.35;cursor:default}.nav .all{border-color:transparent;text-decoration:underline;padding-inline:8px}
+.step+.step{margin-top:44px}
+/* drawn mac */
+.sc{overflow-x:auto;border-radius:12px}.mac{container-type:inline-size;border-radius:12px;overflow:hidden;background:#33506a}.d{position:relative;font-size:calc(100cqw/58);line-height:1.4;height:33em;color:#d8dee4;background:linear-gradient(160deg,#5d8099,#1b3350)}
+.d>.mb{display:flex;gap:1.4em;background:#070a0fcc;color:#fff;padding:.35em 1.2em;font-size:.95em}.mb b{font-weight:700}.mb span:last-child{margin-left:auto}
+.w{position:absolute;left:7em;right:7em;top:3.6em;bottom:3.4em;border-radius:.8em;overflow:hidden;box-shadow:0 1em 2.4em #0007;display:flex;flex-direction:column;background:#0b0f15}.w.lt{background:#fff;color:#1b2127}.w>.t{display:flex;align-items:center;gap:.5em;padding:.6em .9em;font-weight:600;border-bottom:1px solid #8884}.t i{width:.8em;height:.8em;border-radius:50%;background:#ff5f57}.t i+i{background:#febc2e}.t i+i+i{background:#28c840;margin-right:.6em}
+.c{flex:1;padding:1.4em 1.8em;overflow:hidden;display:flex;flex-direction:column;gap:.8em}.mid{align-items:center;justify-content:center;text-align:center}.big{font-size:1.75em;font-weight:600;color:#fff;line-height:1.2}.lt .big{color:#1b2127}.dim{color:#a3aeb8}.lt .dim{color:#5c6770}
+.k{display:inline-block;border-radius:.55em;padding:.5em 1.1em;background:#315f8c;color:#fff;font-weight:600}.k.g{background:#26313d}.k.r{background:#a5444c}.ks{display:flex;gap:.6em;flex-wrap:wrap}.mid .ks{justify-content:center}
+.card{border:1px solid #3a4a59;background:#12171f;border-radius:.7em;padding:.9em 1.1em;display:grid;gap:.45em}.card.s{border-color:#d2b07a}.card b{color:#fff}
+.me{align-self:flex-end;background:#1b3350;color:#fff;border-radius:.8em;padding:.5em .95em;max-width:75%}.ok{color:#9ad0b3}.no{color:#e7a3a8}
+.inp{margin-top:auto;border:1px solid #8886;border-radius:.6em;padding:.7em .9em}.cur{display:inline-block;width:.12em;height:1.15em;background:currentColor;vertical-align:-.2em}
+.pill{position:absolute;left:50%;bottom:1.4em;transform:translateX(-50%);background:#070a0f;border:1px solid #6c8ba0;border-radius:2.2em;padding:.75em 1.4em;display:flex;gap:.9em;align-items:center;box-shadow:0 .6em 1.8em #0009;max-width:46em;width:max-content;color:#fff}.pill small{display:block;font-size:.88em;color:#a8c6d8}.pill.s{border-color:#d2b07a}.dot{flex:none;width:1em;height:1em;border-radius:50%;background:#83b79c}.pill.s .dot{background:#d2b07a}.pill.e .dot{background:#d48d93}
+.keys{position:absolute;right:1.4em;top:3em;background:#fff;color:#10161d;border-radius:.6em;padding:.5em .9em;font-weight:600;box-shadow:0 .4em 1em #0006}
+@container(max-width:520px){.d{font-size:calc(100cqw/39);height:36em}.w{left:1em;right:1em}.pill{max-width:94%}.d>.mb span:nth-child(n+3):not(:last-child){display:none}}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px}td,th{text-align:start;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mut)}td:first-child{font-weight:600}
+@media(max-width:560px){thead{display:none}tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}td{border:0;padding:1px 0}}
+</style></head><body>
+<header class="band"><div class="in"><h1>How people use Argus</h1><p>Argus is a helper that lives on your Mac. You speak or type, and it does the work. This page shows every path through the app. Click any box to see its screens.</p>
+<div class="start"><button class="b f" data-go="first">Open Argus</button><span class="ar">→</span><button class="b" data-go="first">Set it up once</button><span class="ar">→</span><button class="b" data-go="first">Ready</button><span>Then choose one of three ways, any time:</span></div>
+<div class="three" id="map"></div></div></header>
+<section class="band soft" id="play"><div class="in"><h2>See it, screen by screen</h2><div class="tabs" id="tabs"></div><p class="who" id="who"></p><div class="steps" id="steps"></div><div class="nav" id="nav"><button type="button" id="back">Back</button><button type="button" class="next" id="next">Next</button><span id="pos" role="status"></span><button type="button" class="all" id="all">Show all screens of this story</button></div></div></section>
+<section class="band"><div class="in"><h2>When does Argus ask first?</h2>
+<table><thead><tr><th>What you want</th><th>Example</th><th>What Argus does</th></tr></thead><tbody>
+<tr><td>Nothing can go wrong</td><td>Open Notes, volume 20</td><td>Does it at once</td></tr>
+<tr><td>It can be undone</td><td>Rename a file</td><td>Does it, and Undo is ready</td></tr>
+<tr><td>It is risky, or can't be undone</td><td>Empty the Trash, send a message</td><td>Tells you what will happen. <b>By voice: you say yes. In Chat: you click.</b> No answer means no</td></tr>
+<tr><td>It costs money</td><td>Use Claude for a big job</td><td>Shows the price first. You click</td></tr>
+<tr><td>Never allowed</td><td>Type your password, make a payment</td><td>Refuses, and says why</td></tr></tbody></table></div></section>
+<section class="band soft"><div class="in"><h2>Every screen in Argus</h2><table><thead><tr><th>Screen</th><th>What it is for</th><th>How you get there</th></tr></thead><tbody id="scr"></tbody></table></div></section>
+<script>
+{
+const $=i=>document.getElementById(i);
+const mac=(app,inner)=>`<div class="sc"><div class="mac"><div class="d"><div class="mb"><b>${app}</b><span>File</span><span>Edit</span><span>View</span><span>Argus &nbsp; 10:42</span></div>${inner}</div></div></div>`;
+const win=(t,b,c="")=>`<div class="w ${c}"><div class="t"><i></i><i></i><i></i>${t}</div><div class="c">${b}</div></div>`;
+const mid=(t,b)=>`<div class="w"><div class="t"><i></i><i></i><i></i>${t}</div><div class="c mid">${b}</div></div>`;
+const pill=(a,b,c="",x="")=>`<div class="pill ${c}"><span class="dot"></span><div><small>${a}</small>${b}</div>${x}</div>`;
+const ks=(...k)=>`<div class="ks">${k.map((x,i)=>`<span class="k ${i?"g":""}">${x}</span>`).join("")}</div>`;
+const chat=(b,inp="Ask Argus anything")=>win("Argus",b+`<div class="inp dim">${inp}</div>`);
+const slack=(txt,old="")=>win("Slack: #team",`<div><b>Ravi</b><br>Can everyone join the meeting tomorrow?</div>${old}<div class="inp">${txt||"<span class=cur></span> <span class=dim>Message #team</span>"}</div>`,"lt");
+const notes=win("Notes","<div class=big>Shopping</div><div>Rice, milk, onions</div>","lt");
+const DT="I won't be able to attend tomorrow's meeting, as I have some work to finish.";
+const T={
+first:["First start","<b>Priya</b> just downloaded Argus. In a few minutes she is ready.",[
+["Open Argus","No account and no payment. She clicks Start.",mac("Argus",mid("Welcome",`<div class=big>Hello. I'm Argus.</div><div class=dim>Speak or type, and I do the work on your Mac.<br>Free, private, no account.</div>${ks("Start")}`))],
+["Choose your language","She speaks Tamil and wants to write in English.",mac("Argus",mid("Your language",`<div class=big>Which language do you speak?</div>${ks("Tamil","English","Hindi")}<div class=dim>Write my text in: <b>English</b></div>`))],
+["Allow the microphone","Argus explains why, then the Mac asks.",mac("Argus",mid("Permission 1 of 2",`<div class=big>May I use the microphone?</div><div class=dim>I need it to hear you. I never save the sound.</div>${ks("Allow","Not now")}`)),"She says no: Argus still works by typing. Settings can change it later."],
+["Allow typing for you","This lets Argus write into other apps.",mac("Argus",mid("Permission 2 of 2",`<div class=big>May I type and click for you?</div><div class=dim>I need it to put your words into apps like Slack.</div>${ks("Open System Settings","Not now")}`))],
+["Download the AI","It shows the size first. This happens once, then Argus works without internet.",mac("Argus",mid("Download",`<div class=big>Downloading: 2.1 of about 6 GB</div><div style="width:24em;height:.8em;border-radius:1em;background:#26313d;overflow:hidden"><div style="width:35%;height:100%;background:#83b79c"></div></div><div class=dim>You can keep using your Mac.</div>${ks("Pause")}`)),"The internet stops: it continues from the same place later."],
+["Try it","Her first try is dictation, because it is the easiest.",mac("Argus",mid("Try it now",`<div class=big>Hold fn + Control and say something</div><div class="inp" style="margin:0;width:28em;text-align:left">Hello, this is my first message.<span class=cur></span></div><div class=ok>It works. You're ready.</div>${ks("Finish")}`)),"Nothing was heard: Argus checks the microphone and lets her try again."]]],
+dict:["Dictation","<b>Priya</b> wants to answer in Slack. She thinks in Tamil, but her team writes English.",[
+["Click where you want to write","She clicks the message box in Slack, as always.",mac("Slack",slack())],
+["Hold fn + Control and speak","A small bar at the bottom shows her words while she speaks.",mac("Slack",slack()+`<div class=keys>holding: fn + Control</div>`+pill("Listening","Naalaikku meeting-ku vara mudiyaathu, konjam velai irukku")),"No text box is selected: the bar says so and keeps the words to copy."],
+["Let go","Argus turns it into good English and types it in Slack.",mac("Slack",slack(DT+"<span class=cur></span>")),"It couldn't translate: it types what it heard, and never guesses."],
+["Press Enter yourself","Argus never sends a message in dictation. She reads it and sends it.",mac("Slack",slack("",`<div><b>Priya</b><br>${DT}</div>`))]]],
+voice:["Hey Argus","<b>Arun</b> is cooking and can't touch the Mac.",[
+["Say \"Hey Argus\"","The small bar opens. Now it listens.",mac("Finder",pill("Listening","Say what you need"))],
+["Say what you want","\"Open Notes and… set the volume to 20.\" A short pause is fine.",mac("Finder",pill("Listening","Open Notes and set the volume to 20")),"He pauses to think: Argus waits. It starts after 2.5 seconds of silence."],
+["Argus does it","It shows what it understood. It doesn't read the plan aloud.",mac("Notes",notes+pill("Doing it","Open Notes ✓ &nbsp; Volume 20 …")),"It understood wrongly: he says \"no, volume 30\", and it changes the same job."],
+["A short answer","Argus says it aloud and shows it, then keeps listening.",mac("Notes",notes+pill("Argus","Notes is open and the volume is 20."))],
+["Say \"stop Argus\"","Only this, the × or the microphone switch ends the conversation.",mac("Notes",notes+pill("Stopped","See you later."))]]],
+yes:["Saying yes","Some things can't be undone. Argus asks first, in the same way you asked.",[
+["By voice: you ask","\"Hey Argus, empty the Trash.\"",mac("Finder",pill("Heard","Empty the Trash"))],
+["By voice: Argus asks","It says one short sentence with exactly what will happen.",mac("Finder",pill("This can't be undone","This deletes 14 items forever. Should I go ahead?","s")),"No answer in 60 seconds, or another person's voice: nothing happens."],
+["By voice: you say \"yes\"","Then it does it and checks that it worked.",mac("Finder",pill("Argus","Done. Your Trash is empty."))],
+["In Chat: you click","If you typed the request, Argus waits for a click, not for a voice.",mac("Argus",chat(`<div class=me>Empty the Trash</div><div class="card s"><b>This can't be undone</b>14 items will be deleted forever.${ks("Delete 14 items","Cancel")}</div>`))]]],
+chat:["Chat","<b>Arun</b> wants to clean up his Downloads folder.",[
+["Type what you need","He opens Argus and writes it in his own words.",mac("Argus",mid("Argus",`<div class=big>What can I do for you?</div><div class=inp style="margin:0;width:30em;text-align:left">Put all PDFs in Downloads into one folder<span class=cur></span></div>`))],
+["See the plan","Argus shows the steps and starts, because this can be undone.",mac("Argus",chat(`<div class=me>Put all PDFs in Downloads into one folder</div><div class=card><b>My plan</b>1. Find the PDFs in Downloads<br>2. Create the folder "PDFs"<br>3. Move them there</div>`)),"The plan is wrong: he presses Stop and writes what to change."],
+["See the result","The answer says what was really done.",mac("Argus",chat(`<div class=me>Put all PDFs in Downloads into one folder</div><div class=card><b class=ok>Done and checked</b>23 PDFs are now in Downloads / PDFs.${ks("Open folder","Undo")}</div>`)),"One file couldn't be moved: Argus names it and doesn't say \"done\"."]]],
+bug:["Fix a bug","<b>Karthik</b> builds apps with AI. His login page shows an error. (After the first release)",[
+["Choose the project folder","Argus may only work inside this folder.",mac("Argus",mid("New project",`<div class=big>Which folder?</div>${ks("Choose folder…")}<div class=dim>I can't see or change anything outside it.</div>`))],
+["Say what is wrong","Normal words are enough.",mac("Argus",chat(`<div class=dim>Project: salon-app</div><div class=me>The login button shows an error. Please fix it.</div><div class=card>Looking at 3 files …</div>`))],
+["Argus fixes and tests","It tries the fix and runs the project's tests.",mac("Argus",chat(`<div class=me>The login button shows an error. Please fix it.</div><div class=card><b>1 file changed: login.js</b><span class=no>− if (user = null)</span><span class=ok>+ if (user === null)</span><span class=ok>All 12 tests pass</span></div>`)),"The tests still fail: Argus says so and offers Claude, with a price."],
+["Keep or undo","The last word is always his.",mac("Argus",chat(`<div class=card><b>The login works again</b>The code compared the user in the wrong way.${ks("Keep","Undo")}</div>`))]]],
+build:["Build an app","<b>Meena</b> owns a salon and can't code. She has an idea. (After the paid launch)",[
+["Tell the idea","One sentence is enough.",mac("Argus",chat(`<div class=me>I want an app where my customers can book a time.</div>`))],
+["Answer easy questions","No technical words. At most six questions.",mac("Argus",chat(`<div class=card><b>Will customers pay inside the app?</b>${ks("No, at the salon","Yes","I don't know")}</div>`)),"\"I don't know\": Argus picks the safe choice and tells her."],
+["See the plan and the price","A big job needs Claude in the cloud. Argus asks before using it.",mac("Argus",chat(`<div class="card s"><b>This job needs Claude</b>Booking page, calendar, reminders<br>Estimated cost: $6 to $9. It stops at $10.${ks("Use Claude","Stay free on my Mac")}</div>`)),"She says no: nothing is sent, and Argus says what it can do for free."],
+["Sign in and add money","Only now does she need an account. She adds a small amount, not a subscription.",mac("Argus",mid("Your balance",`<div class=big>Add money</div>${ks("$10","$5","$20")}<div class=dim>Used up slowly. No monthly payment.</div>`))],
+["Watch it grow","She sees each part and the cost so far. She can stop at any time.",mac("Argus",chat(`<div class=card><b>Building your app</b><span class=ok>✓ Booking page</span><span class=ok>✓ Calendar</span><span>… Reminders</span><span class=dim>Spent: $4.10 of $10</span>${ks("Stop")}</div>`)),"The internet stops: finished parts are safe, and it continues later."],
+["Try the app","Argus says what was checked and what was not.",mac("Argus",chat(`<div class=card><b class=ok>Your app is ready to try</b>Checked: login, booking, security basics<br>Not checked: many users at the same time${ks("Open my app","Change something")}</div>`)),"She doesn't like it: she says what to change. Older versions stay saved."]]],
+prob:["Problems","Things go wrong sometimes. Argus says it simply and stays safe.",[
+["It didn't hear you well","It asks. It never guesses.",mac("Finder",pill("I'm not sure","Did you say 15 or 50?","s"))],
+["It can't do that yet","It says so and offers something close.",mac("Finder",pill("I can't do that yet","I can't book a taxi. Shall I open the Uber website?","e"))],
+["You are in a call","It asks once, so it doesn't mix up your call with commands.",mac("Zoom",pill("You're in a call","Shall I pause listening?","s"))],
+["No internet","Everything on the Mac still works.",mac("Argus",chat(`<div class=card><b>You're offline</b>Voice, dictation and chat still work. The Claude job waits and continues later.</div>`))],
+["The Mac restarted in the middle","Argus never repeats a step by itself. It asks.",mac("Argus",chat(`<div class="card s"><b>I was interrupted</b>I moved 9 of 23 files.${ks("Move the other 14","Undo the 9","Leave it")}</div>`))]]],
+set:["Settings","Change anything, or remove everything.",[
+["The menu bar","Argus lives at the top of the screen, also when its window is closed.",mac("Finder",`<div class=w style="left:auto;right:1.2em;top:2.4em;bottom:auto;width:21em"><div class=c style="gap:.7em"><b>Listening for "Hey Argus"</b><span>Microphone: on</span><span>Open Argus</span><span>Settings</span><span>Quit Argus</span></div></div>`)],
+["Settings","Language, writing style, silence time and more.",mac("Argus",win("Settings",`<div class=card><div><b>I speak</b> &nbsp; Tamil</div></div><div class=card><div><b>Write in</b> &nbsp; English</div></div><div class=card><b>Writing style</b><div>Professional &nbsp; <span class=dim>Casual &nbsp; Exact</span></div></div><div class=card><b>Wait before starting</b>2.5 seconds of silence</div>`))],
+["Your data","Everything is on her Mac, and one button removes it.",mac("Argus",mid("Your data",`<div class=big>Everything is on this Mac</div><div class=dim>Conversations are deleted after 30 days.</div><div class=ks><span class="k g">See my data</span><span class="k r">Delete everything</span></div>`))]]]};
+const M=[["voice","Speak","Do things without hands",["Say \"Hey Argus\"","Say what you want","Wait 2.5 seconds","Argus does it and tells you","Say \"stop Argus\""],"Can't be undone? Argus asks, and you say yes"],["dict","Dictate","Write in any app",["Click a text box","Hold fn + Control and speak","Let go","Good text appears","You press Enter"],"Never does anything else. It only writes"],["chat","Chat","Bigger jobs",["Type what you need","See the plan","Argus works and checks","See the result","Keep it, or undo"],"Can't be undone, or costs money? You click yes"]];
+$("map").innerHTML=M.map(m=>`<div><button class="b f" data-go="${m[0]}">${m[1]}<br><span style="font-weight:400">${m[2]}</span></button>${m[3].map(s=>`<div class="ar" aria-hidden="true">↓</div><div class="b" style="border-width:1px;font-weight:500">${s}</div>`).join("")}<button class="b q" data-go="${m[0]==="dict"?"dict":"yes"}" style="margin-top:14px;font-weight:500">${m[4]}</button></div>`).join("");
+$("scr").innerHTML=[["Welcome and setup","Language, permissions, download, first try","Opens the first time"],["The small bar","Listening, dictation preview, questions, answers","\"Hey Argus\", fn, or fn + Control"],["Menu bar","Microphone on or off, open, quit","Always at the top of the screen"],["Chat home","Start a new request","Open Argus"],["Conversation","Plan, steps, result, undo","Send a request"],["Question card","Asks for a yes","Before a risky step"],["Changes","See, keep or undo changed files","From a conversation"],["Projects","Choose the folder Argus may use","From Chat home, for coding"],["Claude offer","Why, which files, price and limit","Only for big jobs"],["Account and balance","Sign in, add money, see costs","After you choose Claude"],["Settings","Language, style, keys, silence time","Menu bar or Chat home"],["Your data","See or delete everything","From Settings"]].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+let cur="first",i=0,all=false;
+const step=(s,n)=>`<div class="step">${s[2]}<div class="cap"><span class="num">${n+1}</span><h3>${s[0]}</h3><p>${s[1]}</p>${s[3]?`<p class="bad"><b>If not:</b> ${s[3]}</p>`:""}</div></div>`;
+$("tabs").innerHTML=Object.keys(T).map(k=>`<button type="button" id="t-${k}" data-k="${k}">${T[k][0]}</button>`).join("");
+const draw=()=>{const s=T[cur][2];document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===cur));$("who").innerHTML=T[cur][1];$("steps").innerHTML=all?s.map(step).join(""):step(s[i],i);const ks=Object.keys(T),last=ks.indexOf(cur)===ks.length-1;$("back").hidden=$("next").hidden=$("pos").hidden=all;$("back").disabled=!i;$("next").disabled=last&&i===s.length-1;$("next").textContent=i<s.length-1||last?"Next":"Next story: "+T[ks[ks.indexOf(cur)+1]][0];$("pos").textContent=`Screen ${i+1} of ${s.length}`;$("all").textContent=all?"Show one screen at a time":"Show all screens of this story"};
+const go=k=>{cur=k;i=0;draw()};
+$("tabs").onclick=e=>{const b=e.target.closest("[data-k]");if(b)go(b.dataset.k)};
+$("next").onclick=()=>{const ks=Object.keys(T);i<T[cur][2].length-1?(i++,draw()):go(ks[ks.indexOf(cur)+1])};$("back").onclick=()=>{i--;draw()};$("all").onclick=()=>{all=!all;i=0;draw()};
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{go(b.dataset.go);$("play").scrollIntoView()});
+draw();
+}
+</script></body></html>
