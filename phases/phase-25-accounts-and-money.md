@@ -24,7 +24,7 @@ We do them one at a time. Each one has its own test, so we can repair or improve
 
 ### 25.1 Sign in and out
 
-**Only needed for Claude. You can delete your account.**
+**Only needed for cloud AI. You can delete your account.**
 
 - **Build:** Sign-in, sessions, devices, deletion
 - **Test it alone with:** Stolen and expired sessions
@@ -68,4 +68,4 @@ No cloud for users until the numbers match.
 
 ---
 
-[← Phase 24](phase-24-expert-guides.md) · [Phase 26 →](phase-26-claude-for-big-jobs.md)
+[← Phase 24](phase-24-expert-guides.md) · [Phase 26 →](phase-26-cloud-ai-for-big-jobs.md)

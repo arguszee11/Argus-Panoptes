@@ -32,7 +32,7 @@ This file says **what** we build, **for whom** and **why**. The screens are in `
 |---|---|---|
 | **Dictation** | People speak naturally and get clear, professional text right where they are writing. They don't need another tab to translate or improve it | Speak Tamil, Hindi or English. Get English, or the language you spoke |
 | **Hey Argus** | People can use their Mac when their hands are busy or they are away from the keyboard | Speak Tamil, Hindi or English. Argus speaks English and shows text in your language |
-| **Chat** | People describe a task, a problem or an app idea in normal words, and Argus does the work. Small jobs are free on their Mac. For big jobs, they can choose Claude and see the price first | Type Tamil, Hindi or English. Get text in the same language |
+| **Chat** | People describe a task, a problem or an app idea in normal words, and Argus does the work. Small jobs are free on their Mac. For big jobs, they can choose cloud AI and see the price first | Type Tamil, Hindi or English. Get text in the same language |
 
 *Approved Dec 29, 2026.*
 
@@ -73,7 +73,7 @@ This file says **what** we build, **for whom** and **why**. The screens are in `
 | **Chat** | | | | |
 | UC-C1 | Arun has a messy Downloads folder | Types "Put all PDFs in one folder" | A tidy folder, with Undo | First release |
 | UC-C2 | Karthik's login page shows an error | Describes the error | A tested fix, free on his Mac | Later, phase 23 |
-| UC-C3 | Meena wants a booking app for her salon | Describes her idea and answers easy questions | A checked app, built with Claude after she sees the price | Later, phase 27 |
+| UC-C3 | Meena wants a booking app for her salon | Describes her idea and answers easy questions | A checked app, built with cloud AI after she sees the price | Later, phase 27 |
 
 *Approved Dec 29, 2026. UC means use case.*
 
@@ -109,7 +109,7 @@ This file says **what** we build, **for whom** and **why**. The screens are in `
 | C1 | Answer questions and do the same tasks as voice | First |
 | C2 | Show the plan, the result and an Undo button | First |
 | C3 | Fix bugs in a project folder and prove it with tests | Phase 23 |
-| C4 | Build a whole app from an idea, using Claude | Phase 27 |
+| C4 | Build a whole app from an idea, using cloud AI | Phase 27 |
 
 ### For everything
 | # | It must | Release |
@@ -126,7 +126,7 @@ This file says **what** we build, **for whom** and **why**. The screens are in `
 | Nothing can go wrong | Open an app | Does it |
 | It can be undone | Rename a file | Does it, with Undo |
 | **Risky, or can't be undone** | Delete forever, send a message | **Voice: you say yes. Chat: you click.** |
-| **It costs money** | Use Claude | Shows the price. You click |
+| **It costs money** | Use cloud AI | Shows the price. You click |
 | Never | Passwords, payments, system files | Refuses |
 
 **Safety for the spoken yes:** Argus first says exactly what will happen. It accepts the yes only from your voice, and only within 60 seconds. No answer means no.
@@ -134,17 +134,43 @@ This file says **what** we build, **for whom** and **why**. The screens are in `
 ## 7. Money
 
 - Everything on your Mac is **free**.
-- An account is needed **only for Claude**, never before.
+- An account is needed **only for cloud AI**, never before.
 - You add a small amount, such as $5, and use it up slowly. **No subscription** for one person.
 - You see the price before the job, and it stops at your limit.
 - Later, teams and companies pay per person.
-- Anthropic, the company behind Claude, must agree in writing before we take the first payment.
+- Before the first payment, we check the rules of every cloud AI company we use, and get written approval where it is needed.
+
+### Business rules
+
+| # | Rule |
+|---|---|
+| **Money** | |
+| BR1 | Everything that runs on the Mac is free |
+| BR2 | An account is needed only for cloud AI |
+| BR3 | One person never pays a subscription. They add $5 or $10 and use it up slowly |
+| BR4 | Cloud AI starts only after the person sees the price and clicks yes |
+| BR5 | A job never costs more than the person's limit |
+| BR6 | Before we take payments, we check each cloud company's rules and get written approval where needed |
+| BR7 | If a cloud job fails because of us, the person pays nothing |
+| **Trust** | |
+| BR8 | Words, files and voice stay on the Mac. Only an approved cloud job sends anything, and only the files it needs. The sound of a voice is never saved |
+| BR9 | Risky steps need a yes: spoken for voice, clicked in Chat. No answer means no |
+| BR10 | Argus says "done" only after it has checked |
+| BR11 | Before the yes, Argus shows which company gets the files |
+| **Always** | |
+| BR12 | Added money never expires |
+| BR13 | Free work continues with no balance and no internet |
+| BR14 | Every kind of cloud job must earn more than it costs us |
+| BR15 | People can delete all their data at any time |
+| BR16 | **Show, then do.** For bigger jobs, Argus adds what the job needs to work well and safely. It shows useful extras in the plan, already selected, and the person can remove them before it starts. The price changes with the choice |
+
+*Approved Dec 29, 2026. BR means business rule.*
 
 ## 8. Privacy
 
 - What you say and type stays on your Mac.
 - The sound of your voice is never saved.
-- Only a job you approved for Claude leaves the Mac, with only the files it needs.
+- Only a job you approved for cloud AI leaves the Mac, with only the files it needs.
 - One button deletes everything.
 
 ## 9. How we know it is good
@@ -200,4 +226,4 @@ These are goals. Nothing in the new version has been measured yet.
 
 ---
 
-*History: Dec 28, 2026, new plain version. The first draft is kept in `~/ARGUS 1.1/old/PRD_first_draft.md`. New today: a spoken yes for voice, a click for Chat, and an account only for Claude. Dec 29, 2026: the problem statement approved by the founder; sections 2 and 3 rewritten, and people who write reports added to the primary users. Voice starts only with "Hey Argus"; holding fn was removed. The product goal was approved and added to section 2, and the use cases to section 4. Section 10, the non-goals, was approved.*
+*History: Dec 28, 2026, new plain version. The first draft is kept in `~/ARGUS 1.1/old/PRD_first_draft.md`. New today: a spoken yes for voice, a click for Chat, and an account only for cloud AI. Dec 29, 2026: the problem statement approved by the founder; sections 2 and 3 rewritten, and people who write reports added to the primary users. Voice starts only with "Hey Argus"; holding fn was removed. The product goal was approved and added to section 2, and the use cases to section 4. Section 10, the non-goals, was approved. The cloud is no longer only one company: "Cloud AI" can be OpenAI, Anthropic or maybe Google Gemini. The sixteen business rules were approved and added to section 7.*

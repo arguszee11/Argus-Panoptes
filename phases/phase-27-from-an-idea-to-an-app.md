@@ -15,7 +15,7 @@ Part 7 of 8: Cloud and business · Phase 27 of 30 · Status: **not started**
 | **You do** | Sit next to five people who can't code, and watch. |
 | **Claude does** | Shows you a plan for each stage, builds it after your yes, tests it and shows you the result |
 | **You will see** | Five people, five working apps. |
-| **Must be ready first** | [Phase 24: Expert guides](phase-24-expert-guides.md), [Phase 26: Claude for big jobs](phase-26-claude-for-big-jobs.md) |
+| **Must be ready first** | [Phase 24: Expert guides](phase-24-expert-guides.md), [Phase 26: Cloud AI for big jobs](phase-26-cloud-ai-for-big-jobs.md) |
 | **Stays safe because** | Never online without a separate yes |
 
 ## The four stages
@@ -68,4 +68,4 @@ Offer fewer kinds of app, and do those well.
 
 ---
 
-[← Phase 26](phase-26-claude-for-big-jobs.md) · [Phase 28 →](phase-28-the-first-paying-people.md)
+[← Phase 26](phase-26-cloud-ai-for-big-jobs.md) · [Phase 28 →](phase-28-the-first-paying-people.md)

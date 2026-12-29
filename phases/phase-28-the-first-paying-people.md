@@ -12,11 +12,11 @@ Part 7 of 8: Cloud and business · Phase 28 of 30 · Status: **not started**
 
 | | |
 |---|---|
-| **You do** | Get Anthropic's written yes and a lawyer's check. Set the prices. |
+| **You do** | Get written approval from the cloud AI companies where needed, and a lawyer's check. Set the prices. |
 | **Claude does** | Shows you a plan for each stage, builds it after your yes, tests it and shows you the result |
 | **You will see** | The first ten paying people. |
 | **Must be ready first** | [Phase 27: From an idea to an app](phase-27-from-an-idea-to-an-app.md) |
-| **Stays safe because** | Anthropic's written approval comes first |
+| **Stays safe because** | The needed written approvals come first |
 
 ## The four stages
 
@@ -24,9 +24,9 @@ We do them one at a time. Each one has its own test, so we can repair or improve
 
 ### 28.1 Get the approvals
 
-**Anthropic and a lawyer say yes.**
+**The cloud AI companies, where needed, and a lawyer say yes.**
 
-- **Build:** Anthropic's written approval, legal review, policies
+- **Build:** Written approvals from cloud AI companies, legal review, policies
 - **Test it alone with:** Lawyer checklist
 - **Finished when:** All signed before any charge
 - **Make it better later:** Review when terms change

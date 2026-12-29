@@ -10,8 +10,8 @@
 | 2 | Product goal | ✅ Approved Dec 29, 2026 |
 | 3 | Prioritized use cases | ✅ Approved Dec 29, 2026 |
 | 4 | Explicit non-goals | ✅ Approved Dec 29, 2026 |
-| 5 | Business rules | Next |
-| 6 | Success metrics | Not started |
+| 5 | Business rules | ✅ Approved Dec 29, 2026 |
+| 6 | Success metrics | Next |
 | 7 | Assumptions | Not started |
 | 8 | Constraints | Not started |
 
@@ -54,12 +54,12 @@ Arun is writing a report and remembers a call at 5. Today he leaves the report, 
 |---|---|---|
 | **Dictation** | People speak naturally and get clear, professional text right where they are writing. They don't need another tab to translate or improve it | Speak Tamil, Hindi or English. Get English, or the language you spoke |
 | **Hey Argus** | People can use their Mac when their hands are busy or they are away from the keyboard | Speak Tamil, Hindi or English. Argus speaks English and shows text in your language |
-| **Chat** | People describe a task, a problem or an app idea in normal words, and Argus does the work. Small jobs are free on their Mac. For big jobs, they can choose Claude and see the price first | Type Tamil, Hindi or English. Get text in the same language |
+| **Chat** | People describe a task, a problem or an app idea in normal words, and Argus does the work. Small jobs are free on their Mac. For big jobs, they can choose cloud AI and see the price first | Type Tamil, Hindi or English. Get text in the same language |
 
 ### What we must remember
 
 - **Voice starts only with "Hey Argus".** No key starts it. fn + Control is only for dictation. So the wake word must work well, because there is no other way to start voice.
-- **The free Chat uses a smaller model on the Mac.** It won't be as strong as Claude, and we must not promise that.
+- **The free Chat uses a smaller model on the Mac.** It won't be as strong as cloud AI, and we must not promise that.
 - **Mac first.** Windows comes last.
 
 ---
@@ -81,7 +81,7 @@ Arun is writing a report and remembers a call at 5. Today he leaves the report, 
 | **Chat** | | | | |
 | UC-C1 | Arun has a messy Downloads folder | Types "Put all PDFs in one folder" | A tidy folder, with Undo | First release |
 | UC-C2 | Karthik's login page shows an error | Describes the error | A tested fix, free on his Mac | Later, phase 23 |
-| UC-C3 | Meena wants a booking app for her salon | Describes her idea and answers easy questions | A checked app, built with Claude after she sees the price | Later, phase 27 |
+| UC-C3 | Meena wants a booking app for her salon | Describes her idea and answers easy questions | A checked app, built with cloud AI after she sees the price | Later, phase 27 |
 
 ### What we must remember
 
@@ -118,3 +118,38 @@ Arun is writing a report and remembers a call at 5. Today he leaves the report, 
 
 - **Languages will be the hardest one to keep.** Each new language needs its own tests, recordings and native speakers. We wait until Tamil and Hindi work well.
 - When a new idea comes, we check this list before we say yes.
+
+---
+
+## 5. Business rules ✅
+
+A business rule is always true, on every screen and in every version. If a feature breaks a rule, we change the feature, not the rule.
+
+| # | Rule |
+|---|---|
+| **Money** | |
+| BR1 | Everything that runs on the Mac is free |
+| BR2 | An account is needed only for cloud AI |
+| BR3 | One person never pays a subscription. They add $5 or $10 and use it up slowly |
+| BR4 | Cloud AI starts only after the person sees the price and clicks yes |
+| BR5 | A job never costs more than the person's limit |
+| BR6 | Before we take payments, we check each cloud company's rules and get written approval where needed |
+| BR7 | If a cloud job fails because of us, the person pays nothing |
+| **Trust** | |
+| BR8 | Words, files and voice stay on the Mac. Only an approved cloud job sends anything, and only the files it needs. The sound of a voice is never saved |
+| BR9 | Risky steps need a yes: spoken for voice, clicked in Chat. No answer means no |
+| BR10 | Argus says "done" only after it has checked |
+| BR11 | Before the yes, Argus shows which company gets the files |
+| **Always** | |
+| BR12 | Added money never expires |
+| BR13 | Free work continues with no balance and no internet |
+| BR14 | Every kind of cloud job must earn more than it costs us |
+| BR15 | People can delete all their data at any time |
+| BR16 | **Show, then do.** For bigger jobs, Argus adds what the job needs to work well and safely. It shows useful extras in the plan, already selected, and the person can remove them before it starts. The price changes with the choice |
+
+### What we must remember
+
+- **BR7 covers only our own faults.** If someone presses Stop or reaches their limit, they pay for the work already done. Still open: what happens when a job finishes, but the result doesn't work well.
+- **BR16 is for bigger jobs, such as building an app.** Simple commands stay simple, and dictation never adds anything. It works with skill files (expert guides), which we design in later steps.
+- **BR14:** we pay the cloud company for every job, and the payment company takes a fee too. The price must include a small amount for Argus.
+- **Cloud AI** can be OpenAI, Anthropic or maybe Google Gemini. None is chosen yet.

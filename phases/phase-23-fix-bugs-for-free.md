@@ -64,7 +64,7 @@ We do them one at a time. Each one has its own test, so we can repair or improve
 
 ## If it fails
 
-Limit it to small fixes and offer Claude later.
+Limit it to small fixes and offer cloud AI later.
 
 ---
 

@@ -1,12 +1,12 @@
-# Phase 26: Claude for big jobs
+# Phase 26: Cloud AI for big jobs
 
 Part 7 of 8: Cloud and business · Phase 26 of 30 · Status: **not started**
 
-**Argus can suggest Claude, show the price, and ask.**
+**Argus can suggest cloud AI, show the price, and ask.**
 
 **Why?** Your Mac can't do everything. But the cloud must never be a surprise.
 
-**Example:** "This job needs Claude, about $2. Go ahead?" You click, or you stay free.
+**Example:** "This job needs cloud AI, about $2. Go ahead?" You click, or you stay free.
 
 ---
 
@@ -22,12 +22,12 @@ Part 7 of 8: Cloud and business · Phase 26 of 30 · Status: **not started**
 
 We do them one at a time. Each one has its own test, so we can repair or improve it without touching the others. The bold line is all you need. The small list is for building it.
 
-### 26.1 Connect to Claude
+### 26.1 Connect to cloud AI
 
 **Our server sends the job and brings back the result.**
 
-- **Build:** Server sends jobs to Claude and streams the result
-- **Test it alone with:** Fake Claude with every error
+- **Build:** Server sends jobs to the chosen cloud AI and streams the result
+- **Test it alone with:** Fake cloud AI with every error
 - **Finished when:** 0 lost jobs, no charge for failures
 - **Make it better later:** Cache repeated context
 
@@ -51,7 +51,7 @@ We do them one at a time. Each one has its own test, so we can repair or improve
 
 ### 26.4 Suggest the right helper
 
-**Argus suggests Claude only when it is really needed.**
+**Argus suggests cloud AI only when it is really needed.**
 
 - **Build:** Local, coding model or cloud suggestion
 - **Test it alone with:** 200 requests with a known best choice

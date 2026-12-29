@@ -22,7 +22,7 @@ Dec 28, 2026 · Draft. **These are the models we test first, not final choices.*
 | 8 | Speak | Phonon 31M | Kokoro (used today) | 0.06 GB | Voice |
 | 9 | Read the screen | Apple's own tools, then the brain | GUI-Owl 4B | No extra download | Voice, Chat, later |
 | 10 | Find files by meaning | EmbeddingGemma 2 | Harrier 0.6B | 0.3 GB | Chat, later |
-| 11 | Very big jobs | Claude | Stay on the Mac and do less | Cloud | Chat, only after your yes |
+| 11 | Very big jobs | Cloud AI, not chosen yet | Stay on the Mac and do less | Cloud | Chat, only after your yes |
 
 **First download:** about 5.4 to 6 GB. The coding model adds 6 GB, only for people who want it.
 
@@ -84,7 +84,7 @@ Dec 28, 2026 · Draft. **These are the models we test first, not final choices.*
 - **Problem:** it needs almost all the memory we allow. The brain must close before it opens.
 - **Alternate for code:** MiMo 9B. Its makers say it is slightly better. **Alternate for texts:** Gemma 4 E4B, which is smaller.
 - **We switch if:** the alternate clearly wins on real bugs or in a blind reading test.
-- **On 8 GB Macs:** not possible. Argus suggests Claude.
+- **On 8 GB Macs:** not possible. Argus suggests cloud AI.
 
 ## 8. Speak
 
@@ -109,21 +109,24 @@ Dec 28, 2026 · Draft. **These are the models we test first, not final choices.*
 - **Alternate:** Harrier 0.6B.
 - **We switch if:** the right file is not in the first 5 results, 9 times out of 10.
 
-## 11. Claude, for very big jobs
+## 11. Cloud AI, for very big jobs
 
 - **Job:** whole apps and hard bugs. Your Mac is too small for these.
 - **Used only when:** you saw the price and clicked yes.
+- **Possible companies:** OpenAI, Anthropic, maybe Google Gemini (founder, Dec 29, 2026). **None is chosen yet.** We compare them with the same test jobs: quality, price, and how long they keep the data.
+- **Alternate:** stay on the Mac with a smaller result.
 
-| Claude model | For | Price for 1 million tokens (in / out) |
+**Prices we have so far.** Only Anthropic was checked. OpenAI and Google still need the same check.
+
+| Model | For | Price for 1 million tokens (in / out) |
 |---|---|---|
-| Haiku 5.5 | Small, quick parts | $0.10 / $0.50 |
-| Sonnet 5.6 | Most building work | $2 / $10 |
-| Opus 5.6 | The hardest parts | $4 / $20 |
+| Anthropic Haiku 5.5 | Small, quick parts | $0.10 / $0.50 |
+| Anthropic Sonnet 5.6 | Most building work | $2 / $10 |
+| Anthropic Opus 5.6 | The hardest parts | $4 / $20 |
 
 *A token is a piece of a word. 1 million tokens are roughly 700,000 English words. Haiku costs more for very long requests.*
 
-- **Good to know:** with Opus 5.6, Anthropic keeps the data for 30 days. Argus must tell the user.
-- **Alternate:** stay on the Mac with a smaller result.
+- **Good to know:** with Opus 5.6, Anthropic keeps the data for 30 days. Each company has its own rules, and Argus must tell the user.
 
 ---
 
@@ -133,8 +136,8 @@ Dec 28, 2026 · Draft. **These are the models we test first, not final choices.*
 |---|---|
 | A command or a short question | The brain |
 | A small fix or a small app | The coding model |
-| A whole app or a hard bug | Suggests Claude, with the price |
-| Something the Mac tried and failed | Offers Claude, with the price |
+| A whole app or a hard bug | Suggests cloud AI, with the price |
+| Something the Mac tried and failed | Offers cloud AI, with the price |
 
 You can always choose yourself.
 
