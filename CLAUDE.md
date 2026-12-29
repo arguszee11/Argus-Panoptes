@@ -1,6 +1,6 @@
 # CLAUDE.md: Argus by Panoptes Inc (the real product)
 
-Read this fully at the start of every chat. Last updated Dec 28, 2026.
+Read this fully at the start of every chat. Last updated Dec 29, 2026.
 
 ## 1. Where we are and what comes next
 
@@ -13,7 +13,11 @@ Read this fully at the start of every chat. Last updated Dec 28, 2026.
 - **No product code exists yet** and none gets written before the design is agreed. Nothing of the new version has been measured. All numbers are goals.
 - When the founder types **ARGUS** or "continue": read this file, say in two lines where we are, and ask the next question.
 
-**The ten steps:** 1 Product thinking → 2 Requirements (FR, NFR, safety) → 3 Core entities → 4 Capacity → 5 Data flow → 6 HLD → 7 API design → 8 AI quality → 9 Deep dives and LLD → 10 Test and learn. The order includes Claude's changes; the founder has not said yes or no to them. Ticks on the framework page are saved only in the founder's browser, so ask what is agreed.
+**The ten steps:** 1 Product thinking → 2 Requirements (FR, NFR, safety) → 3 Core entities → 4 Capacity → 5 Data flow → **checkpoint: test the AI models** → 6 HLD → 7 API design → 8 AI quality → 9 Deep dives and LLD → 10 Test and learn. The order includes Claude's changes; the founder has not said yes or no to them. Ticks on the framework page are saved only in the founder's browser, so ask what is agreed.
+
+**The order of the whole project (from the founder, Dec 29, 2026):** 1. system design (steps 1 to 8) → 2. match the design with the 30 phases → 3. finalise the phases → 4. UI/UX design → 5. build and test one phase at a time (step 9, LLD, just before each part) → 6. release and learn (step 10).
+
+**Waiting for from the founder:** their user data (needed for step 1) and their policy data (needed for the legal questions). Neither is in this folder yet.
 
 Update this section whenever a step moves.
 
@@ -48,6 +52,12 @@ Update this section whenever a step moves.
 - Free on the Mac, offline. Account only when someone first chooses Claude. Prepaid balance, no subscription for one person. The cloud is never used without a yes and a price.
 - **The app flow is approved** (`argus-app-flow.html`).
 
+**How we work (Dec 29, 2026)**
+- No new user interviews now. The founder already has data and will share it.
+- Claude does the competitor research: `COMPETITORS.md`.
+- The AI models are tested before HLD. The founder downloads them; Claude gives the commands and sizes. This uses parts of phases 2 to 4, so match those phases afterwards.
+- The founder is the only person on the team. Don't raise time, money or how to find the first users again unless they ask.
+
 **Hey Argus**
 - The wake word is "Hey Argus" only. The conversation ends only with "stop Argus", × or the microphone switch. Stopping works without a model.
 - Argus goes quiet when the user speaks. It starts after 2.5 seconds of silence (choose 2 to 3). It may prepare silently, but never acts earlier.
@@ -80,6 +90,8 @@ Update this section whenever a step moves.
 8. How Argus shortens very long conversations without losing names and decisions (suggested for phase 12).
 9. The licence of the Tamil and Hindi model needs a lawyer. The safe choice is SraVaani with IndicTrans2.
 10. We need a Hindi speaker, a real 8 GB Mac, sign-in, hosting, a payment company, and dates (after phase 4).
+11. Kivi, a competitor, also uses fn and fn + Control. Keep our keys or change them?
+12. Legal: may we use the name "Argus", and when do we ask Anthropic for its approval? First read the founder's policy data.
 
 ## 6. The files
 
@@ -90,6 +102,7 @@ Update this section whenever a step moves.
 | `PRD.md` | What, for whom and why, with requirement numbers |
 | `MASTER_PLAN.md` | All decisions: ✅ decided, 🟦 suggested. It still uses some technical words |
 | `MODELS.md` | Each AI model: where, why, alternate, when to switch |
+| `COMPETITORS.md` | Other apps, what they do, and where Argus can be different |
 | `phases/` | 30 files with 4 stages each. None started |
 
 **If files disagree:** this file and the newest founder decision win. Say so and fix the older file.
