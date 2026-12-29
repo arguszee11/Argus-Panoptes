@@ -5,11 +5,10 @@ Read this fully at the start of every chat. Last updated Dec 29, 2026.
 ## 1. Where we are and what comes next
 
 - **Now:** system design. The founder follows their own ten-step framework: `argus-system-design-framework.html`.
-- **Step 1, Product thinking, has started.** Waiting for the founder's own problem statement, one sentence each:
-  1. **Who** has the problem?
-  2. **What** is hard for them today?
-  3. **Why** aren't today's apps enough?
-- When they answer: say honestly what is strong and weak, improve it together, then go to the next topic of step 1. **One question at a time.**
+- **Step 1, Product thinking.** Our work is written in `System design/(1) Product thinking.md`.
+  - ✅ **Topic 1, Problem statement:** approved Dec 29, 2026. Also in `PRD.md` sections 2 and 3.
+- **Next: topic 2, Product goal.** Ask the founder: what will be better in people's lives because of Argus? One sentence.
+- Work like this on every topic: say honestly what is strong and weak, improve it together, then go to the next topic. **One question at a time.**
 - **No product code exists yet** and none gets written before the design is agreed. Nothing of the new version has been measured. All numbers are goals.
 - When the founder types **ARGUS** or "continue": read this file, say in two lines where we are, and ask the next question.
 
@@ -17,7 +16,7 @@ Read this fully at the start of every chat. Last updated Dec 29, 2026.
 
 **The order of the whole project (from the founder, Dec 29, 2026):** 1. system design (steps 1 to 8) → 2. match the design with the 30 phases → 3. finalise the phases → 4. UI/UX design → 5. build and test one phase at a time (step 9, LLD, just before each part) → 6. release and learn (step 10).
 
-**Waiting for from the founder:** their user data (needed for step 1) and their policy data (needed for the legal questions). Neither is in this folder yet.
+**Waiting for from the founder:** their policy data (needed for the legal questions). It is not in this folder yet. For step 1 the founder chose to use their own knowledge, so don't ask for user data again.
 
 Update this section whenever a step moves.
 
@@ -47,7 +46,7 @@ Update this section whenever a step moves.
 
 **Product**
 - Argus is a helper on the Mac: you speak or type, it does the work. Mac first, Windows last.
-- Users in order: 1. people who can't code and vibe coders, 2. technical people, 3. teams, companies, enterprises (after the paid launch).
+- Users in order (updated Dec 29, 2026): 1. primary: people who can't code and vibe coders (including owners who can't code), business analysts and people who write reports, people who work on a Mac all day or have busy hands, 2. technical people, 3. owners buying for a team, companies, enterprises (after the paid launch).
 - Three ways to use it: Hey Argus (voice), Dictation, Chat. No photo or video making in 1.1.
 - Free on the Mac, offline. Account only when someone first chooses Claude. Prepaid balance, no subscription for one person. The cloud is never used without a yes and a price.
 - **The app flow is approved** (`argus-app-flow.html`).
@@ -99,6 +98,7 @@ Update this section whenever a step moves.
 |---|---|
 | `argus-system-design-framework.html` | The ten steps, explained, with status |
 | `argus-app-flow.html` | Nine stories with screens. Approved |
+| `System design/` | One file for each design step, with what the founder approved |
 | `PRD.md` | What, for whom and why, with requirement numbers |
 | `MASTER_PLAN.md` | All decisions: ✅ decided, 🟦 suggested. It still uses some technical words |
 | `MODELS.md` | Each AI model: where, why, alternate, when to switch |

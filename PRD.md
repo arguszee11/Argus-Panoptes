@@ -12,20 +12,27 @@ This file says **what** we build, **for whom** and **why**. The screens are in `
 
 ## 2. The problem
 
-| People have this problem | Today they do this |
-|---|---|
-| They have an idea for an app, but can't code | They try AI tools and get stuck on login, payments or errors |
-| They think in Tamil or Hindi, but work in English | They write slowly, or copy text into a translator |
-| They do many small tasks all day | They click through menus and windows |
-| They pay about $20 a month for AI | They pay also in months when they hardly use it |
+> People know what they want to say, do or build, but turning it into finished work on a computer takes too much time, typing or technical knowledge. It is even harder when they think in Tamil or Hindi and must write in English.
+
+| Part of Argus | Who has the problem | What is hard today | Why today's options aren't enough |
+|---|---|---|---|
+| **Dictation** | Business analysts, and people who write reports and messages | They type long texts every day, often in a language they don't think in | They copy text into an AI tool, fix it, copy it back and switch tabs |
+| **Hey Argus** | People who work on a Mac all day, or have busy hands | Small tasks break their focus: finding a file, switching apps, adding a reminder | Siri AI doesn't list Tamil or Hindi. It works in other companies' apps only if they add support |
+| **Chat** | Vibe coders and non-technical people, including owners who can't code | They have an idea, but need a developer to build it | AI leaves out important parts unless they ask |
+
+**Side problem:** paying about $20 a month for AI they hardly use.
+
+*Approved Dec 29, 2026. More detail: `System design/(1) Product thinking.md`.*
 
 ## 3. Who it is for
 
 | Order | Who | Example | What they get |
 |---|---|---|---|
-| **1** | People who can't code, and vibe coders | Meena owns a salon and wants a booking app | Easy questions, a plan in plain words, a checked result |
-| **2** | Technical people | Karthik builds web apps | Fast fixes on his own Mac, full details, full control |
-| **3** | Teams and companies | A company with 30 people | One bill, limits, company rules. **After the paid launch** |
+| **1. Primary** | Vibe coders and non-technical people, including owners who can't code | Meena owns a salon and wants a booking app | Easy questions, a plan in plain words, a checked result |
+| **1. Primary** | Business analysts, and people who write reports and messages | Priya thinks in Tamil and writes to her team in English | Speaking instead of typing, and good English at the cursor |
+| **1. Primary** | People who work on a Mac all day, or have busy hands | Arun adds a reminder while he writes a report | Small tasks done by voice |
+| **2. Secondary** | Technical people | Karthik builds web apps | Fast fixes on his own Mac, full details, full control |
+| **3. Secondary, later** | Owners buying for a team, and companies | A company with 30 people | One bill, limits, company rules. **After the paid launch** |
 
 ## 4. Three ways to use it
 
@@ -141,4 +148,4 @@ Photos and videos · Windows (phase 30) · clicking by looking at the screen · 
 
 ---
 
-*History: Dec 28, 2026, new plain version. The first draft is kept in `~/ARGUS 1.1/old/PRD_first_draft.md`. New today: a spoken yes for voice, a click for Chat, and an account only for Claude.*
+*History: Dec 28, 2026, new plain version. The first draft is kept in `~/ARGUS 1.1/old/PRD_first_draft.md`. New today: a spoken yes for voice, a click for Chat, and an account only for Claude. Dec 29, 2026: the problem statement approved by the founder; sections 2 and 3 rewritten, and people who write reports added to the primary users.*
