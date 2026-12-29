@@ -15,7 +15,7 @@ Checked Dec 29, 2026, from their own websites unless marked. Nobody has tried th
 
 **Kivi is the closest one.** It has Tamil, mixed speech, a Mac and a Windows app, and a company with its own speech models.
 
-**The keys clash.** Kivi uses hold fn to dictate and fn + Control to change text. Argus plans hold fn for voice and fn + Control for dictation. Someone with both apps gets a conflict.
+**The keys clash.** Kivi uses hold fn to dictate and fn + Control to change text. Argus uses fn + Control only for dictation. Voice needs no key. Someone with both apps gets a conflict.
 
 ## Doing tasks on the Mac by voice
 
@@ -25,7 +25,7 @@ Checked Dec 29, 2026, from their own websites unless marked. Nobody has tried th
 | **Freefall** | Hold Control + Space | Possible with local models | Yes: send, delete, pay, passwords | Free. You pay for a cloud model |
 | **LocalClicky** | "Hey Jarvis" | Yes | Not stated | Open source |
 | **Fazm** | Hold a key | Possible with local models | Not stated | Monthly. Price not stated |
-| **Argus (goal)** | "Hey Argus" or fn | Yes | Yes | Free on the Mac |
+| **Argus (goal)** | "Hey Argus" only | Yes | Yes | Free on the Mac |
 
 - Siri AI does not list Hindi or Tamil. It works in other companies' apps only if they add support.
 - The websites of the other three don't say anything about Tamil or Hindi.

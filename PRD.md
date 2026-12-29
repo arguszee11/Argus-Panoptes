@@ -24,6 +24,18 @@ This file says **what** we build, **for whom** and **why**. The screens are in `
 
 *Approved Dec 29, 2026. More detail: `System design/(1) Product thinking.md`.*
 
+### Product goal
+
+> People say or type what they want in Tamil, Hindi or English, and get finished work on their computer. They need less typing, less switching between apps and no technical knowledge. Nothing risky happens without their yes.
+
+| Part | What gets better | Languages |
+|---|---|---|
+| **Dictation** | People speak naturally and get clear, professional text right where they are writing. They don't need another tab to translate or improve it | Speak Tamil, Hindi or English. Get English, or the language you spoke |
+| **Hey Argus** | People can use their Mac when their hands are busy or they are away from the keyboard | Speak Tamil, Hindi or English. Argus speaks English and shows text in your language |
+| **Chat** | People describe a task, a problem or an app idea in normal words, and Argus does the work. Small jobs are free on their Mac. For big jobs, they can choose Claude and see the price first | Type Tamil, Hindi or English. Get text in the same language |
+
+*Approved Dec 29, 2026.*
+
 ## 3. Who it is for
 
 | Order | Who | Example | What they get |
@@ -39,7 +51,7 @@ This file says **what** we build, **for whom** and **why**. The screens are in `
 | | **Hey Argus** (voice) | **Dictation** | **Chat** |
 |---|---|---|---|
 | **For** | Doing things without hands | Writing in any app | Bigger jobs |
-| **Start** | Say "Hey Argus", or hold fn | Hold fn + Control | Open the window and type |
+| **Start** | Say "Hey Argus". No key | Hold fn + Control | Open the window and type |
 | **Example** | "Open Notes and set the volume to 20" | Speak Tamil, and good English appears in Slack | "Put all my PDFs in one folder" |
 | **Answers with** | English voice, and text in your language | Only the written text | Text |
 | **Ends** | When you say "stop Argus" | When you let go of the keys | When you close it |
@@ -148,4 +160,4 @@ Photos and videos · Windows (phase 30) · clicking by looking at the screen · 
 
 ---
 
-*History: Dec 28, 2026, new plain version. The first draft is kept in `~/ARGUS 1.1/old/PRD_first_draft.md`. New today: a spoken yes for voice, a click for Chat, and an account only for Claude. Dec 29, 2026: the problem statement approved by the founder; sections 2 and 3 rewritten, and people who write reports added to the primary users.*
+*History: Dec 28, 2026, new plain version. The first draft is kept in `~/ARGUS 1.1/old/PRD_first_draft.md`. New today: a spoken yes for voice, a click for Chat, and an account only for Claude. Dec 29, 2026: the problem statement approved by the founder; sections 2 and 3 rewritten, and people who write reports added to the primary users. Voice starts only with "Hey Argus"; holding fn was removed. The product goal was approved and added to section 2.*

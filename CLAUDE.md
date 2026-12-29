@@ -7,7 +7,8 @@ Read this fully at the start of every chat. Last updated Dec 29, 2026.
 - **Now:** system design. The founder follows their own ten-step framework: `argus-system-design-framework.html`.
 - **Step 1, Product thinking.** Our work is written in `System design/(1) Product thinking.md`.
   - ✅ **Topic 1, Problem statement:** approved Dec 29, 2026. Also in `PRD.md` sections 2 and 3.
-- **Next: topic 2, Product goal.** Ask the founder: what will be better in people's lives because of Argus? One sentence.
+  - ✅ **Topic 2, Product goal:** approved Dec 29, 2026. Also in `PRD.md` section 2.
+- **Now: topic 3, Prioritized use cases.** Asked the founder for five things they do on their Mac every day. Then we turn them into use cases and put them in order.
 - Work like this on every topic: say honestly what is strong and weak, improve it together, then go to the next topic. **One question at a time.**
 - **No product code exists yet** and none gets written before the design is agreed. Nothing of the new version has been measured. All numbers are goals.
 - When the founder types **ARGUS** or "continue": read this file, say in two lines where we are, and ask the next question.
@@ -58,7 +59,7 @@ Update this section whenever a step moves.
 - The founder is the only person on the team. Don't raise time, money or how to find the first users again unless they ask.
 
 **Hey Argus**
-- The wake word is "Hey Argus" only. The conversation ends only with "stop Argus", × or the microphone switch. Stopping works without a model.
+- Voice starts **only** with the wake word "Hey Argus". No key starts it (founder, Dec 29, 2026). fn + Control is only for dictation. The conversation ends only with "stop Argus", × or the microphone switch. Stopping works without a model.
 - Argus goes quiet when the user speaks. It starts after 2.5 seconds of silence (choose 2 to 3). It may prepare silently, but never acts earlier.
 - Words added after a pause change the **same** plan.
 - Plans are **never read aloud**. It asks only before something risky or something that can't be undone, and names exactly what will happen.
@@ -89,7 +90,7 @@ Update this section whenever a step moves.
 8. How Argus shortens very long conversations without losing names and decisions (suggested for phase 12).
 9. The licence of the Tamil and Hindi model needs a lawyer. The safe choice is SraVaani with IndicTrans2.
 10. We need a Hindi speaker, a real 8 GB Mac, sign-in, hosting, a payment company, and dates (after phase 4).
-11. Kivi, a competitor, also uses fn and fn + Control. Keep our keys or change them?
+11. Kivi, a competitor, also uses fn + Control, to change text. Keep our dictation keys or change them?
 12. Legal: may we use the name "Argus", and when do we ask Anthropic for its approval? First read the founder's policy data.
 
 ## 6. The files

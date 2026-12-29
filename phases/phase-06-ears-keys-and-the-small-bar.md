@@ -42,9 +42,9 @@ We do them one at a time. Each one has its own test, so we can repair or improve
 
 ### 6.3 Notice the keys
 
-**Argus sees when you press and let go of fn, or fn + Control.**
+**Argus sees when you press and let go of fn + Control, for dictation.**
 
-- **Build:** Fn and fn + Control, held or tapped
+- **Build:** Fn + Control, held or tapped
 - **Test it alone with:** 500 scripted presses
 - **Finished when:** Every press and release seen
 - **Make it better later:** Let people choose other keys

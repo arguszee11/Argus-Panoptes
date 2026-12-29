@@ -64,7 +64,7 @@ At most 1 false wake an hour, over 20 hours.
 
 ## If it fails
 
-Keep it off by default and use the fn key.
+Train it with more voices and test again. There is no key to use instead.
 
 ## Words used here
 

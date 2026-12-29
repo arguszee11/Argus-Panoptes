@@ -12,7 +12,7 @@ Dec 28, 2026 · Draft. **These are the models we test first, not final choices.*
 
 | # | Job | First choice | Alternate | Size | Where it is used |
 |---|---|---|---|---|---|
-| 1 | Hear "Hey Argus" | Our own small model | Hold the fn key | Very small | Voice |
+| 1 | Hear "Hey Argus" | Our own small model | None. We train it again | Very small | Voice |
 | 2 | Know your voice | CAM++ | ECAPA | Very small | Voice |
 | 3 | Understand spoken English | Cohere Nano | Parakeet v2 | about 0.5–0.9 GB | Voice, dictation |
 | 4 | Understand spoken Tamil and Hindi | Indic-Transcribe-flex | SraVaani 1.5 | about 1.3 GB | Voice, dictation |
@@ -33,8 +33,8 @@ Dec 28, 2026 · Draft. **These are the models we test first, not final choices.*
 - **Job:** notice the words "Hey Argus" and nothing else.
 - **First choice:** our own small model. **Why:** nobody sells one for this name, and we already built one that heard 19 of 19 calls.
 - **Problem:** it woke by mistake 3 times in 2 minutes. It needs more training voices.
-- **Alternate:** hold the fn key. It never wakes by mistake.
-- **We switch if:** it still wakes by mistake more than once an hour. Then it stays off until you turn it on.
+- **Alternate:** none. Voice starts only with "Hey Argus", never with a key (founder, Dec 29, 2026). So this model must be good enough.
+- **If it still wakes by mistake more than once an hour:** we train it with more voices and test again. Suggested: Hey Argus is not released until it passes.
 - A second tiny model, **Silero**, notices when someone is speaking at all. It worked well, so we keep it.
 
 ## 2. Know your voice
