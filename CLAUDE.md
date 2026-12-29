@@ -12,7 +12,16 @@ Read this fully at the start of every chat. Last updated Dec 29, 2026.
   - ✅ **Topic 4, Explicit non-goals:** approved Dec 29, 2026. Also in `PRD.md` section 10.
   - ✅ **Topic 5, Business rules:** approved Dec 29, 2026. Sixteen rules, BR1 to BR16, also in `PRD.md` section 7.
 - **BR16, "Show, then do" (chosen by the founder):** for bigger jobs, useful extras are shown in the plan, already selected, and can be removed before the start. Simple commands stay simple.
-- **Now: topic 6, Success metrics.** Claude's draft was shown, waiting for a yes. Main number: at least half of the testers still use Argus every day after two weeks. Others: dictation 9 of 10 without changes, 0 changed names or numbers, everyday tasks 19 of 20, 0 risky actions without a yes, wakes by mistake at most once an hour, result under 1.5 seconds after the silence, 0 words leaving the Mac without a yes. Later: 5 of 5 non-technical people get a working app.
+  - ✅ **Topic 6, Success metrics:** approved Dec 29, 2026. Also in `PRD.md` section 9.
+  - ✅ **Extra, Winning points:** approved Dec 29, 2026. 1. speak English, Tamil or Hindi, get professional English in one step, 2. add money and use it slowly, never expires, 3. private and local. The founder removed "one short sentence is enough" and "all in one app" from this list. The skill files idea and BR16 stay.
+  - ✅ **Topic 7, Assumptions:** approved Dec 29, 2026. Eight, AS1 to AS8. AS1 (local models are good and fast enough) is the most important.
+  - ✅ **Topic 8, Constraints:** approved Dec 29, 2026. Seven, CO1 to CO7, including: only Macs with an Apple chip (M1 or newer).
+- ✅ **Step 1 is finished.** Reviewed, and three small fixes made, Dec 29, 2026.
+- **Now: step 2, Requirements.** Order: dictation, voice control, Chat, everything, then NFR (how well) and safety. Make `System design/(2) Requirements.md` after the first yes.
+  - Dictation draft shown, waiting for a yes. D1 to D6 are in the PRD. New: D7 choose the language you speak and the language it writes, D8 understand Tamil or Hindi mixed with English, D9 add punctuation and remove "um" and repeated words, D10 never type in a password box or the wrong window, D11 no text box: keep the text in the small bar to copy, D12 if translation fails, type nothing and show the words in the small bar with Copy and Try again.
+  - D12 changes the approved app flow, which types what it heard. Reason: the founder said Tamil words must not be typed when English is chosen. If yes, update the app flow page and its artifact.
+- **For step 2:** the voice wait is really about 4 seconds, 2.5 of silence plus up to 1.5 for the work.
+- When explaining a new idea, the founder wants a short story or example. For saved lists they want a table.
 - **Founder's idea, Dec 29, 2026, to use in later steps:** one short sentence from a non-technical person must be enough. Argus makes the request complete (enhanced prompt) and uses skill files for coding, testing and other work, with local and cloud models. This is the same idea as expert guides. Suggested places: step 2 as requirements, step 5 in the data flow, step 8 to test that it helps, step 9 to write the files, and stage 2 to check if phase 24 must come earlier. It never applies to dictation.
 - **For stage 2 (matching the phases):** the PRD and app flow let Argus send a message after a yes, but phase 16 allows drafts only.
 - Work like this on every topic: say honestly what is strong and weak, improve it together, then go to the next topic. **One question at a time.**
@@ -77,6 +86,7 @@ Update this section whenever a step moves.
 - The user can speak Tamil or Hindi and get English. One style for all apps: Exact, Casual or Professional. A "Prompt" style was rejected.
 
 **Language and models**
+- **Languages (founder, Dec 29, 2026):** first version, in this order: 1. English, 2. Tamil, 3. Hindi. The order is fixed, don't suggest changing it. Second version: Spanish, Mandarin, Arabic, French, Portuguese, German, Japanese, Korean. So the design must let us add a language without rebuilding Argus.
 - Understands English, Tamil and Hindi. The voice is always English. Text answers use the language the user spoke.
 - Every request goes through a model. Code checks and runs the actions; models only suggest.
 - Two candidates for each job, chosen by our own tests. Models close when not used. Must also be tried on 8 GB Macs.

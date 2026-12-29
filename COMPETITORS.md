@@ -9,13 +9,24 @@ Checked Dec 29, 2026, from their own websites unless marked. Nobody has tried th
 | App | Tamil and Hindi | Speak Tamil, get English | Works offline | Price |
 |---|---|---|---|---|
 | **Kivi** (Sarvam AI, India) | Yes, and mixed with English | Not stated. It can translate text you select | No | Free for now |
-| **Wispr Flow** | Hindi and Hinglish. Tamil not named | Not stated | No | Free plan. Pro $15 a month, or ₹400 in India |
+| **Wispr Flow** | Hindi and Hinglish. Tamil not named | Not found in dictation. You select the text and ask it to translate | No | Free plan. Pro $15 a month, or ₹400 in India |
 | **Superwhisper** | "100+ languages". Tamil and Hindi not named | "Any language to English". Quality unknown | Yes | Free plan. Pro about $8.49 a month (from reviews) |
 | **Argus (goal)** | Yes | Yes | Yes | Free on the Mac |
 
 **Kivi is the closest one.** It has Tamil, mixed speech, a Mac and a Windows app, and a company with its own speech models.
 
 **The keys clash.** Kivi uses hold fn to dictate and fn + Control to change text. Argus uses fn + Control only for dictation. Voice needs no key. Someone with both apps gets a conflict.
+
+### Wispr Flow and translation (checked again Dec 29, 2026, from search summaries of its help pages)
+
+- Dictation writes in the language you speak. It says it supports 100+ languages.
+- To translate, you select the text and say, for example, "Translate this into Spanish". That is a second step.
+- Its automatic language detection lists 23 languages. Hindi is there, Tamil is not. Mixed Hindi and English must be chosen in the settings.
+- Its meeting notes can translate live, for some accounts.
+
+**Smaller Mac apps already translate offline.** Yapinator says it can translate into English. Scrybapp says you can speak one language and get English text. Neither names Tamil for translation in what we found. We must test their Tamil and Hindi.
+
+Sources: [languages](https://docs.wisprflow.ai/articles/3191899797-use-flow-with-multiple-languages) · [Command Mode](https://docs.wisprflow.ai/articles/4816967992-how-to-use-command-mode) · [Notetaker](https://docs.wisprflow.ai/articles/3512887047-use-notetaker-with-multiple-languages) · [Yapinator](https://yapinator.com/) · [Scrybapp](https://scrybapp.com/)
 
 ## Doing tasks on the Mac by voice
 
@@ -34,6 +45,8 @@ Checked Dec 29, 2026, from their own websites unless marked. Nobody has tried th
 ## Building an app from an idea
 
 Lovable, Bolt and Replit already do this for people who can't code, with login and payments. Reviews give about $25 a month for Lovable and Bolt. Lovable has a free plan. Not studied deeply yet.
+
+**Lovable's credits** (Dec 29, 2026): it sells monthly plans. Extra credits last twelve months, and unused monthly credits expire after two months. Sources: [prices](https://lovable.dev/pricing) · [credits](https://docs.lovable.dev/introduction/credits-and-usage)
 
 ## What this means for Argus
 

@@ -11,11 +11,12 @@
 | 3 | Prioritized use cases | ✅ Approved Dec 29, 2026 |
 | 4 | Explicit non-goals | ✅ Approved Dec 29, 2026 |
 | 5 | Business rules | ✅ Approved Dec 29, 2026 |
-| 6 | Success metrics | Next |
-| 7 | Assumptions | Not started |
-| 8 | Constraints | Not started |
+| 6 | Success metrics | ✅ Approved Dec 29, 2026 |
+| 7 | Assumptions | ✅ Approved Dec 29, 2026 |
+| 8 | Constraints | ✅ Approved Dec 29, 2026 |
+| Extra | Winning points | ✅ Approved Dec 29, 2026 |
 
-*`PRD.md` already has first versions of some of these. "Not started" means we have not gone through the topic together yet.*
+**Step 1 is finished.** Reviewed Dec 29, 2026.
 
 ---
 
@@ -100,7 +101,7 @@ Arun is writing a report and remembers a call at 5. Today he leaves the report, 
 | We don't build | Why |
 |---|---|
 | Windows version | The Mac version must work well first. Windows is phase 30 |
-| More languages than English, Tamil and Hindi | Three languages done well are better than ten done badly |
+| More languages than English, Tamil and Hindi | Three languages done well are better than ten done badly. **Planned for the second version:** Spanish, Mandarin, Arabic, French, Portuguese, German, Japanese and Korean |
 | Photo and video making | It is a different product, and needs big models |
 | Clicking by looking at the screen | It is slower and makes more mistakes than direct commands |
 | Many AI helpers working together | It is hard to build and check, and the use cases don't need it |
@@ -136,7 +137,7 @@ A business rule is always true, on every screen and in every version. If a featu
 | BR6 | Before we take payments, we check each cloud company's rules and get written approval where needed |
 | BR7 | If a cloud job fails because of us, the person pays nothing |
 | **Trust** | |
-| BR8 | Words, files and voice stay on the Mac. Only an approved cloud job sends anything, and only the files it needs. The sound of a voice is never saved |
+| BR8 | Words, files and voice stay on the Mac. Only an approved cloud job sends anything: the person's request and only the files it needs. The sound of a voice is never saved |
 | BR9 | Risky steps need a yes: spoken for voice, clicked in Chat. No answer means no |
 | BR10 | Argus says "done" only after it has checked |
 | BR11 | Before the yes, Argus shows which company gets the files |
@@ -153,3 +154,95 @@ A business rule is always true, on every screen and in every version. If a featu
 - **BR16 is for bigger jobs, such as building an app.** Simple commands stay simple, and dictation never adds anything. It works with skill files (expert guides), which we design in later steps.
 - **BR14:** we pay the cloud company for every job, and the payment company takes a fee too. The price must include a small amount for Argus.
 - **Cloud AI** can be OpenAI, Anthropic or maybe Google Gemini. None is chosen yet.
+
+---
+
+## 6. Success metrics ✅
+
+**The main number:** at least half of the testers still use Argus every day after two weeks.
+
+| | We measure | Goal |
+|---|---|---|
+| **Dictation** | Messages people can send without changing them | 9 of 10 |
+| | Names, numbers or dates changed by mistake | 0 |
+| **Voice control** | Each everyday task works | 19 of 20 times |
+| | Argus wakes up by mistake | At most once an hour |
+| | Time from the end of the silence to the result | Under 1.5 seconds |
+| **Safety and privacy** | Risky actions without a yes | 0 |
+| | Words leaving the Mac without a yes | 0 |
+| **Chat, later** | People who can't code and get a working app | 5 of 5 |
+
+### What we must remember
+
+- **These are goals.** Nothing in the new version has been measured yet.
+- **The zeros are strict.** One failure stops the release until it is fixed.
+- **Five to ten testers is a small group.** We also ask each person why they stayed or stopped.
+- **Testers must agree to share simple counts.** We never collect their words.
+- **Payments have no number yet.** We choose one in phase 28, for example how many people add money a second time.
+
+---
+
+## 7. Assumptions ✅
+
+An assumption is something we believe but have not proved yet. We check it before we build too much on it.
+
+| # | We believe | Example | If we are wrong | How we check |
+|---|---|---|---|---|
+| **Can we build it?** | | | | |
+| AS1 | The AI on the Mac is good and fast enough | Priya speaks Tamil and gets English in about two seconds, without internet | Free and local Argus doesn't work | Test the models before step 6 |
+| AS2 | Better wording keeps the meaning | "I may come" must not become "I will come" | People stop trusting dictation | Tamil and Hindi speakers compare the texts |
+| AS3 | "Hey Argus" works every time | Arun is cooking and has no other way to start | Voice control isn't useful | The 20-hour test, phase 11 |
+| AS4 | A Mac with 8 GB of memory is enough | Many people have a small Mac | Only 16 GB Macs can use Argus | Test on a real 8 GB Mac |
+| **Will people want it?** | | | | |
+| AS5 | People want to speak Tamil or Hindi and send English | Some may prefer to type simple English | The first winning point is weak | See what testers really use, phase 20 |
+| AS6 | People are happy to speak to their Mac at work | Priya sits next to five colleagues | People use Argus only when alone | Ask the testers where they used it, phase 20 |
+| **Can it be a business?** | | | | |
+| AS7 | People will add money for cloud AI | Meena adds $5 to build her app | Many users, but no income | Count the first paying people, phase 28 |
+| AS8 | The cloud AI companies allow what we do | We use their AI in our product and take money for it | We change company or plan | Read their rules, and ask where it isn't clear |
+
+### What "good enough" means, and what we do if it fails
+
+*For AS2, never changing the meaning is the goal. 98 of 100 is the pass mark for the first release.*
+
+| # | Good enough | If it fails |
+|---|---|---|
+| AS1 | The brain gets 95 of 100 test sentences right. Dictated text appears in under 2 seconds | Try the backup model, or make the local job smaller |
+| AS2 | Meaning kept in 98 of 100 texts. No name, number or date changed | Use the Exact style, which changes less |
+| AS3 | Hears 19 of 20 calls. Wakes by mistake at most once an hour | Train it with more voices. Voice control is not released until it passes |
+| AS4 | Uses at most 4 GB and gets 85 of 100 right | Say honestly that Argus needs 16 GB |
+| AS5 | No number yet. We count daily use, if the testers agree | English dictation leads. Tamil and Hindi support it |
+| AS6 | No number yet. We ask where people used it, and where they didn't | Focus on people at home or in private rooms, and test a quiet voice |
+| AS7 | Ten paying people, and every kind of job earns more than it costs | Change the price or what we sell |
+| AS8 | Every company we use allows it, in writing where needed. Checked before phase 26 | Use another company |
+
+**The most important one is AS1.** If it is wrong, most of the others don't matter. So we test it first.
+
+---
+
+## 8. Constraints ✅
+
+A constraint is a limit we can't change, so we design around it.
+
+| # | The limit | What it means for our design |
+|---|---|---|
+| CO1 | **Memory.** Argus may use at most 8 GB on a 16 GB Mac, and 4 GB on an 8 GB Mac | Models take turns. Two big models never run together |
+| CO2 | **Apple's permissions.** The user must allow the microphone and control of other apps | Argus explains why it asks, and what still works without it |
+| CO3 | **Only Macs with an Apple chip** (M1 or newer) | We check the Mac before the download and say so clearly |
+| CO4 | **Model licences.** Each model has rules for its use | We use only models that we may sell a product with |
+| CO5 | **Download size.** The first download is about 6 GB | We show the size, allow a pause, and continue later |
+| CO6 | **Cloud companies decide** their prices and rules | We check prices often, and make it possible to change company |
+| CO7 | **One person builds Argus** | One phase at a time, small and finished |
+
+---
+
+## Extra: Winning points ✅
+
+Reasons to choose Argus over another app.
+
+| # | Winning point | What we must remember |
+|---|---|---|
+| 1 | **Speak English, Tamil or Hindi, and get professional English in one step**, right at the cursor | Some other apps translate offline too. We must win with quality |
+| 2 | **Add $5 or $10 and use it slowly.** It never expires, and work on the Mac is free | Only for cloud AI. It is easy to copy |
+| 3 | **Private and local** | Only an approved cloud AI job leaves the Mac. Others offer this too, so we must prove it with tests |
+
+The research is in `COMPETITORS.md`.

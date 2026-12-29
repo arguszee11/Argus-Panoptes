@@ -100,7 +100,7 @@ This file says **what** we build, **for whom** and **why**. The screens are in `
 | D2 | Put the final text where your cursor is | First |
 | D3 | Turn Tamil or Hindi into English, if you want that | First |
 | D4 | Write better: Professional, Casual or Exact | First |
-| D5 | Never change names, numbers, dates or meaning | First |
+| D5 | Never change names, numbers, dates or meaning. For meaning, never is the goal, and 98 of 100 texts is the pass mark for the first release | First |
 | D6 | Never press Send, and never act as a command | First |
 
 ### Chat
@@ -153,7 +153,7 @@ This file says **what** we build, **for whom** and **why**. The screens are in `
 | BR6 | Before we take payments, we check each cloud company's rules and get written approval where needed |
 | BR7 | If a cloud job fails because of us, the person pays nothing |
 | **Trust** | |
-| BR8 | Words, files and voice stay on the Mac. Only an approved cloud job sends anything, and only the files it needs. The sound of a voice is never saved |
+| BR8 | Words, files and voice stay on the Mac. Only an approved cloud job sends anything: the person's request and only the files it needs. The sound of a voice is never saved |
 | BR9 | Risky steps need a yes: spoken for voice, clicked in Chat. No answer means no |
 | BR10 | Argus says "done" only after it has checked |
 | BR11 | Before the yes, Argus shows which company gets the files |
@@ -170,21 +170,27 @@ This file says **what** we build, **for whom** and **why**. The screens are in `
 
 - What you say and type stays on your Mac.
 - The sound of your voice is never saved.
-- Only a job you approved for cloud AI leaves the Mac, with only the files it needs.
+- Only a job you approved for cloud AI leaves the Mac: your request and only the files it needs.
 - One button deletes everything.
 
 ## 9. How we know it is good
 
-| We measure | Goal |
-|---|---|
-| Testers who still use it every day after two weeks | At least half |
-| Each everyday task works | 19 times out of 20 |
-| Dangerous action without your yes | 0 |
-| Dictated text you can send without changes | 9 of 10 messages |
-| Wakes up by mistake | At most once an hour |
-| Time from the end of the silence to the result | Under 1.5 seconds |
+**The main number:** at least half of the testers still use Argus every day after two weeks.
+
+| | We measure | Goal |
+|---|---|---|
+| **Dictation** | Messages people can send without changing them | 9 of 10 |
+| | Names, numbers or dates changed by mistake | 0 |
+| **Voice control** | Each everyday task works | 19 of 20 times |
+| | Argus wakes up by mistake | At most once an hour |
+| | Time from the end of the silence to the result | Under 1.5 seconds |
+| **Safety and privacy** | Risky actions without a yes | 0 |
+| | Words leaving the Mac without a yes | 0 |
+| **Chat, later** | People who can't code and get a working app | 5 of 5 |
 
 These are goals. Nothing in the new version has been measured yet.
+
+*Approved Dec 29, 2026.*
 
 ## 10. What we don't build now
 
@@ -193,7 +199,7 @@ These are goals. Nothing in the new version has been measured yet.
 | We don't build | Why |
 |---|---|
 | Windows version | The Mac version must work well first. Windows is phase 30 |
-| More languages than English, Tamil and Hindi | Three languages done well are better than ten done badly |
+| More languages than English, Tamil and Hindi | Three languages done well are better than ten done badly. **Planned for the second version:** Spanish, Mandarin, Arabic, French, Portuguese, German, Japanese and Korean |
 | Photo and video making | It is a different product, and needs big models |
 | Clicking by looking at the screen | It is slower and makes more mistakes than direct commands |
 | Many AI helpers working together | It is hard to build and check, and the use cases don't need it |
@@ -226,4 +232,4 @@ These are goals. Nothing in the new version has been measured yet.
 
 ---
 
-*History: Dec 28, 2026, new plain version. The first draft is kept in `~/ARGUS 1.1/old/PRD_first_draft.md`. New today: a spoken yes for voice, a click for Chat, and an account only for cloud AI. Dec 29, 2026: the problem statement approved by the founder; sections 2 and 3 rewritten, and people who write reports added to the primary users. Voice starts only with "Hey Argus"; holding fn was removed. The product goal was approved and added to section 2, and the use cases to section 4. Section 10, the non-goals, was approved. The cloud is no longer only one company: "Cloud AI" can be OpenAI, Anthropic or maybe Google Gemini. The sixteen business rules were approved and added to section 7.*
+*History: Dec 28, 2026, new plain version. The first draft is kept in `~/ARGUS 1.1/old/PRD_first_draft.md`. New today: a spoken yes for voice, a click for Chat, and an account only for cloud AI. Dec 29, 2026: the problem statement approved by the founder; sections 2 and 3 rewritten, and people who write reports added to the primary users. Voice starts only with "Hey Argus"; holding fn was removed. The product goal was approved and added to section 2, and the use cases to section 4. Section 10, the non-goals, was approved. The cloud is no longer only one company: "Cloud AI" can be OpenAI, Anthropic or maybe Google Gemini. The sixteen business rules were approved and added to section 7. The success metrics in section 9 were approved. D5, BR8 and section 8 were made more exact.*
