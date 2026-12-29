@@ -8,7 +8,10 @@ Read this fully at the start of every chat. Last updated Dec 29, 2026.
 - **Step 1, Product thinking.** Our work is written in `System design/(1) Product thinking.md`.
   - ✅ **Topic 1, Problem statement:** approved Dec 29, 2026. Also in `PRD.md` sections 2 and 3.
   - ✅ **Topic 2, Product goal:** approved Dec 29, 2026. Also in `PRD.md` section 2.
-- **Now: topic 3, Prioritized use cases.** Asked the founder for five things they do on their Mac every day. Then we turn them into use cases and put them in order.
+  - ✅ **Topic 3, Prioritized use cases:** approved Dec 29, 2026. Order: Dictation, Voice control, Chat. Nine use cases, also in `PRD.md` section 4.
+  - ✅ **Topic 4, Explicit non-goals:** approved Dec 29, 2026. Also in `PRD.md` section 10.
+- **Now: topic 5, Business rules.** Claude's draft of ten rules was shown, waiting for a yes. Nine come from earlier decisions and the project files. One is new: a Claude job that fails because of us costs the user nothing.
+- **For stage 2 (matching the phases):** the PRD and app flow let Argus send a message after a yes, but phase 16 allows drafts only.
 - Work like this on every topic: say honestly what is strong and weak, improve it together, then go to the next topic. **One question at a time.**
 - **No product code exists yet** and none gets written before the design is agreed. Nothing of the new version has been measured. All numbers are goals.
 - When the founder types **ARGUS** or "continue": read this file, say in two lines where we are, and ask the next question.

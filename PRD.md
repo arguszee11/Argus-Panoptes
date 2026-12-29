@@ -56,6 +56,27 @@ This file says **what** we build, **for whom** and **why**. The screens are in `
 | **Answers with** | English voice, and text in your language | Only the written text | Text |
 | **Ends** | When you say "stop Argus" | When you let go of the keys | When you close it |
 
+### Main use cases, most important first
+
+**The order:** 1. Dictation → 2. Voice control (Hey Argus) → 3. Chat
+
+| # | Who, and when | What they do | What they get | When |
+|---|---|---|---|---|
+| **Dictation** | | | | |
+| UC-D1 | Priya answers her manager in Slack | Holds fn + Control and speaks Tamil | Professional English at the cursor | First release |
+| UC-D2 | A business analyst writes a weekly report in a web page | Speaks instead of typing | Clear paragraphs with punctuation | First release |
+| UC-D3 | Someone mixes Tamil or Hindi with English | Speaks naturally | Correct English, with the same names and numbers | First release |
+| **Voice control** | | | | |
+| UC-V1 | Arun is cooking and can't touch the Mac | "Hey Argus, open YouTube and search for sambar recipe" | The search results are open | First release |
+| UC-V2 | Arun is writing and remembers a call | "Hey Argus, remind me at 5 to call Ravi" | A reminder, without leaving his work | First release |
+| UC-V3 | Arun is away from the keyboard and the sound is too loud | "Hey Argus, set the volume to 20" | A quieter Mac | First release |
+| **Chat** | | | | |
+| UC-C1 | Arun has a messy Downloads folder | Types "Put all PDFs in one folder" | A tidy folder, with Undo | First release |
+| UC-C2 | Karthik's login page shows an error | Describes the error | A tested fix, free on his Mac | Later, phase 23 |
+| UC-C3 | Meena wants a booking app for her salon | Describes her idea and answers easy questions | A checked app, built with Claude after she sees the price | Later, phase 27 |
+
+*Approved Dec 29, 2026. UC means use case.*
+
 ## 5. What it must do
 
 **First release** means the version that 5 to 10 testers get in phase 20.
@@ -141,7 +162,26 @@ These are goals. Nothing in the new version has been measured yet.
 
 ## 10. What we don't build now
 
-Photos and videos · Windows (phase 30) · clicking by looking at the screen · many AI helpers working together · its own app store.
+**Not now, maybe later**
+
+| We don't build | Why |
+|---|---|
+| Windows version | The Mac version must work well first. Windows is phase 30 |
+| More languages than English, Tamil and Hindi | Three languages done well are better than ten done badly |
+| Photo and video making | It is a different product, and needs big models |
+| Clicking by looking at the screen | It is slower and makes more mistakes than direct commands |
+| Many AI helpers working together | It is hard to build and check, and the use cases don't need it |
+| Our own app store | There are no users to fill it yet |
+
+**Never**
+
+| Argus never does this | Why |
+|---|---|
+| Presses Send in dictation | People always read their message first |
+| Types passwords or makes payments | One mistake could cost someone money or an account |
+| Uses the cloud without a yes | "Private" must be true |
+
+*Approved Dec 29, 2026.*
 
 ## 11. The biggest risks
 
@@ -160,4 +200,4 @@ Photos and videos · Windows (phase 30) · clicking by looking at the screen · 
 
 ---
 
-*History: Dec 28, 2026, new plain version. The first draft is kept in `~/ARGUS 1.1/old/PRD_first_draft.md`. New today: a spoken yes for voice, a click for Chat, and an account only for Claude. Dec 29, 2026: the problem statement approved by the founder; sections 2 and 3 rewritten, and people who write reports added to the primary users. Voice starts only with "Hey Argus"; holding fn was removed. The product goal was approved and added to section 2.*
+*History: Dec 28, 2026, new plain version. The first draft is kept in `~/ARGUS 1.1/old/PRD_first_draft.md`. New today: a spoken yes for voice, a click for Chat, and an account only for Claude. Dec 29, 2026: the problem statement approved by the founder; sections 2 and 3 rewritten, and people who write reports added to the primary users. Voice starts only with "Hey Argus"; holding fn was removed. The product goal was approved and added to section 2, and the use cases to section 4. Section 10, the non-goals, was approved.*
