@@ -22,7 +22,7 @@ This file says **what** we build, **for whom** and **why**. The screens are in `
 
 **Side problem:** paying about $20 a month for AI they hardly use.
 
-*Approved Dec 29, 2026. More detail: `System design/(1) Product thinking.md`.*
+*Approved Dec 29, 2026. More detail: `SD_Argus/(1) Product thinking.md`.*
 
 ### Product goal
 

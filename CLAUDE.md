@@ -1,11 +1,11 @@
 # CLAUDE.md: Argus by Panoptes Inc (the real product)
 
-Read this fully at the start of every chat. Last updated Dec 29, 2026.
+Read this fully at the start of every chat. Last updated Dec 30, 2026.
 
 ## 1. Where we are and what comes next
 
 - **Now:** system design. The founder follows their own ten-step framework: `argus-system-design-framework.html`.
-- **Step 1, Product thinking.** Our work is written in `System design/(1) Product thinking.md`.
+- **Step 1, Product thinking.** Our work is written in `SD_Argus/(1) Product thinking.md`.
   - ✅ **Topic 1, Problem statement:** approved Dec 29, 2026. Also in `PRD.md` sections 2 and 3.
   - ✅ **Topic 2, Product goal:** approved Dec 29, 2026. Also in `PRD.md` section 2.
   - ✅ **Topic 3, Prioritized use cases:** approved Dec 29, 2026. Order: Dictation, Voice control, Chat. Nine use cases, also in `PRD.md` section 4.
@@ -17,8 +17,9 @@ Read this fully at the start of every chat. Last updated Dec 29, 2026.
   - ✅ **Topic 7, Assumptions:** approved Dec 29, 2026. Eight, AS1 to AS8. AS1 (local models are good and fast enough) is the most important.
   - ✅ **Topic 8, Constraints:** approved Dec 29, 2026. Seven, CO1 to CO7, including: only Macs with an Apple chip (M1 or newer).
 - ✅ **Step 1 is finished.** Reviewed, and three small fixes made, Dec 29, 2026.
-- **Now: step 2, Requirements.** Order: dictation, voice control, Chat, everything, then NFR (how well) and safety. Make `System design/(2) Requirements.md` after the first yes.
-  - Dictation draft shown, waiting for a yes. D1 to D6 are in the PRD. New: D7 choose the language you speak and the language it writes, D8 understand Tamil or Hindi mixed with English, D9 add punctuation and remove "um" and repeated words, D10 never type in a password box or the wrong window, D11 no text box: keep the text in the small bar to copy, D12 if translation fails, type nothing and show the words in the small bar with Copy and Try again.
+- ✅ **One design folder (founder, Dec 30, 2026):** `SD_Argus`, once named `System design`. All design steps go there, for dictation, voice control and Chat together. No separate folders.
+- **Now: step 2, Requirements.** Order: dictation, voice control, Chat, everything, then NFR (how well) and safety. Make `SD_Argus/(2) Requirements.md` after the first yes.
+  - Dictation draft is ready. Show it and wait for a yes. D1 to D6 are in the PRD. New: D7 choose the language you speak and the language it writes, D8 understand Tamil or Hindi mixed with English, D9 add punctuation and remove "um" and repeated words, D10 never type in a password box or the wrong window, D11 no text box: keep the text in the small bar to copy, D12 if translation fails, type nothing and show the words in the small bar with Copy and Try again.
   - D12 changes the approved app flow, which types what it heard. Reason: the founder said Tamil words must not be typed when English is chosen. If yes, update the app flow page and its artifact.
 - **For step 2:** the voice wait is really about 4 seconds, 2.5 of silence plus up to 1.5 for the work.
 - When explaining a new idea, the founder wants a short story or example. For saved lists they want a table.
@@ -116,7 +117,7 @@ Update this section whenever a step moves.
 |---|---|
 | `argus-system-design-framework.html` | The ten steps, explained, with status |
 | `argus-app-flow.html` | Nine stories with screens. Approved |
-| `System design/` | One file for each design step, with what the founder approved |
+| `SD_Argus/` | One file for each design step, with what the founder approved |
 | `PRD.md` | What, for whom and why, with requirement numbers |
 | `MASTER_PLAN.md` | All decisions: ✅ decided, 🟦 suggested. It still uses some technical words |
 | `MODELS.md` | Each AI model: where, why, alternate, when to switch |
