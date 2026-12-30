@@ -69,8 +69,8 @@ first:["First start","<b>Priya</b> just downloaded Argus. In a few minutes she i
 ["Try it","Her first try is dictation, because it is the easiest.",mac("Argus",mid("Try it now",`<div class=big>Hold fn + Control and say something</div><div class="inp" style="margin:0;width:28em;text-align:left">Hello, this is my first message.<span class=cur></span></div><div class=ok>It works. You're ready.</div>${ks("Finish")}`)),"Nothing was heard: Argus checks the microphone and lets her try again."]]],
 dict:["Dictation","<b>Priya</b> wants to answer in Slack. She thinks in Tamil, but her team writes English.",[
 ["Click where you want to write","She clicks the message box in Slack, as always.",mac("Slack",slack())],
-["Hold fn + Control and speak","A small bar at the bottom shows her words while she speaks.",mac("Slack",slack()+`<div class=keys>holding: fn + Control</div>`+pill("Listening","Naalaikku meeting-ku vara mudiyaathu, konjam velai irukku")),"No text box is selected: the bar says so and keeps the words to copy."],
-["Let go","Argus turns it into good English and types it in Slack.",mac("Slack",slack(DT+"<span class=cur></span>")),"It couldn't translate: it types what it heard, and never guesses."],
+["Hold fn + Control and speak","She speaks Tamil. A small bar at the bottom shows the English while she speaks.",mac("Slack",slack()+`<div class=keys>holding: fn + Control</div>`+pill("Listening","I can't come to the meeting tomorrow, I have some work")),"No text box is selected: the bar says so and keeps the words to copy."],
+["Let go","Argus finishes the English and types it in Slack.",mac("Slack",slack(DT+"<span class=cur></span>")),"It couldn't translate: it types nothing. The bar shows her own words with Copy and Try again."],
 ["Press Enter yourself","Argus never sends a message in dictation. She reads it and sends it.",mac("Slack",slack("",`<div><b>Priya</b><br>${DT}</div>`))]]],
 voice:["Hey Argus","<b>Arun</b> is cooking and can't touch the Mac.",[
 ["Say \"Hey Argus\"","The small bar opens. Now it listens.",mac("Finder",pill("Listening","Say what you need"))],

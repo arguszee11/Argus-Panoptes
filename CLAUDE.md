@@ -18,10 +18,16 @@ Read this fully at the start of every chat. Last updated Dec 30, 2026.
   - ✅ **Topic 8, Constraints:** approved Dec 29, 2026. Seven, CO1 to CO7, including: only Macs with an Apple chip (M1 or newer).
 - ✅ **Step 1 is finished.** Reviewed, and three small fixes made, Dec 29, 2026.
 - ✅ **One design folder (founder, Dec 30, 2026):** `SD_Argus`, once named `System design`. All design steps go there, for dictation, voice control and Chat together. No separate folders.
-- **Now: step 2, Requirements.** Order: dictation, voice control, Chat, everything, then NFR (how well) and safety. Make `SD_Argus/(2) Requirements.md` after the first yes.
-  - Dictation draft is ready. Show it and wait for a yes. D1 to D6 are in the PRD. New: D7 choose the language you speak and the language it writes, D8 understand Tamil or Hindi mixed with English, D9 add punctuation and remove "um" and repeated words, D10 never type in a password box or the wrong window, D11 no text box: keep the text in the small bar to copy, D12 if translation fails, type nothing and show the words in the small bar with Copy and Try again.
-  - D12 changes the approved app flow, which types what it heard. Reason: the founder said Tamil words must not be typed when English is chosen. If yes, update the app flow page and its artifact.
+- **Now: step 2, Requirements.** Written in `SD_Argus/(2) Requirements.md`. Order: dictation, voice control, Chat, everything, then NFR (how well) and safety.
+  - ✅ **Dictation:** D1 to D12 approved Dec 30, 2026. Also in `PRD.md` section 5. New: the live preview is in English, and if translation fails nothing is typed. The app flow page and its artifact are updated.
+  - ✅ **Voice control:** V1 to V16 approved Dec 30, 2026. Also in `PRD.md` section 5.
+  - ✅ **The 50 Mac tasks (V8), T1 to T50:** approved Dec 30, 2026. In the Requirements file. Includes Netflix and YouTube by name. T41, "Send the draft", needs a yes, so phase 16 (drafts only) must change in stage 2.
+  - ✅ **A5, remember choices:** approved Dec 30, 2026. Asks "app or website?" once, then remembers. The newest choice wins. Never remembers a yes for a risky step. Saved only on the Mac, probably SQLite; decide in steps 3 and 9. The app flow needs a place in Settings for saved choices.
+  - ✅ **Chat:** C1 to C14 approved Dec 30, 2026. Also in `PRD.md` section 5. Opening old conversations again (C8) moves into the first release, so phase 22 and phase 18 must change in stage 2.
+  - **Now: everything (rules for all three).** A5 is approved. A1 to A4 are in the PRD. Draft shown, waiting for a yes: A6 guide the first start (language, permissions with a reason, download, voice setup), A7 keep working if a permission, the microphone or the internet is missing, A8 after a crash say what was done and ask, never repeat a step, A9 update itself and keep all settings, go back if the new version fails, A10 show all settings and saved choices in one place, A11 delete all data with one button, A12 "What can you do?" lists only real functions. The app flow has no screen for the voice setup yet.
+  - Then: how well (NFR), and safety.
 - **For step 2:** the voice wait is really about 4 seconds, 2.5 of silence plus up to 1.5 for the work.
+- In lists and design files, **don't write who had an idea** (no "you", "founder" or "Claude" column). Only the requirement itself.
 - When explaining a new idea, the founder wants a short story or example. For saved lists they want a table.
 - **Founder's idea, Dec 29, 2026, to use in later steps:** one short sentence from a non-technical person must be enough. Argus makes the request complete (enhanced prompt) and uses skill files for coding, testing and other work, with local and cloud models. This is the same idea as expert guides. Suggested places: step 2 as requirements, step 5 in the data flow, step 8 to test that it helps, step 9 to write the files, and stage 2 to check if phase 24 must come earlier. It never applies to dictation.
 - **For stage 2 (matching the phases):** the PRD and app flow let Argus send a message after a yes, but phase 16 allows drafts only.
@@ -83,7 +89,7 @@ Update this section whenever a step moves.
 - In a call it asks once whether to pause. It reacts to the user's voice, not to other people.
 
 **Dictation** (hold fn + Control)
-- Speech to text only. Never a command, never an AI prompt. The small bar shows a live preview; the text appears at the cursor when the keys are released. Argus never presses Send.
+- Speech to text only. Never a command, never an AI prompt. The small bar shows a live preview in the language it writes, normally English; the text appears at the cursor when the keys are released. Argus never presses Send.
 - The user can speak Tamil or Hindi and get English. One style for all apps: Exact, Casual or Professional. A "Prompt" style was rejected.
 
 **Language and models**
@@ -99,7 +105,7 @@ Update this section whenever a step moves.
 
 1. What people try first. Suggested: dictation.
 2. Delete voice conversations after 30 days?
-3. The exact 50 tasks. **Ask for five things the founder does on their Mac every day.**
+3. ✅ Decided: the 50 tasks are in `SD_Argus/(2) Requirements.md`.
 4. Five separate main parts (helper, engine, model runner, chat app, server). The founder should first draw their own HLD by following "Hey Argus, open Notes".
 5. If a risk is unknown, Argus asks.
 6. The order of the 30 phases, and expert guides in phase 24.

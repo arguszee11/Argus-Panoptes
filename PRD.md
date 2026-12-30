@@ -85,31 +85,61 @@ This file says **what** we build, **for whom** and **why**. The screens are in `
 | # | It must | Release |
 |---|---|---|
 | V1 | Keep listening until "stop Argus". It never closes by itself | First |
-| V2 | Go quiet at once when you start speaking | First |
-| V3 | Wait 2.5 seconds of silence before it starts. You can choose 2 to 3 | First |
-| V4 | Treat "…and also" after a pause as the same job | First |
+| V2 | Go quiet at once when the person speaks | First |
+| V3 | Wait for 2.5 seconds of silence before it starts. People can choose 2 to 3 | First |
+| V4 | Add words after a pause to the same job | First |
 | V5 | Never read a plan aloud | First |
 | V6 | Understand English, Tamil and Hindi | First |
-| V7 | React to your voice, not to the TV or other people | First |
+| V7 | React only to the user's voice, not to the TV or other people | First |
 | V8 | Do 50 everyday Mac tasks | First |
+| V9 | Start only with "Hey Argus" | First |
+| V10 | Stop at once with "stop Argus", × or the microphone switch, even if the AI is stuck | First |
+| V11 | Show what it understood, and give a short answer: English voice, and text in the spoken language | First |
+| V12 | Let people correct it by speaking | First |
+| V13 | Ask before a risky step. It accepts the yes only from the user's voice, within 60 seconds | First |
+| V14 | Ask if it isn't sure what was said | First |
+| V15 | Say so if it can't do something, and offer something close | First |
+| V16 | Ask once, in a call, whether to pause listening | First |
+
+*Approved Dec 30, 2026. The test for each one is in `SD_Argus/(2) Requirements.md`.*
 
 ### Dictation
 | # | It must | Release |
 |---|---|---|
-| D1 | Show your words while you speak | First |
-| D2 | Put the final text where your cursor is | First |
-| D3 | Turn Tamil or Hindi into English, if you want that | First |
-| D4 | Write better: Professional, Casual or Exact | First |
-| D5 | Never change names, numbers, dates or meaning. For meaning, never is the goal, and 98 of 100 texts is the pass mark for the first release | First |
-| D6 | Never press Send, and never act as a command | First |
+| D1 | Listen while the keys are held, and show a live preview in English | First |
+| D2 | Type the text at the cursor, in any app or web page | First |
+| D3 | Translate Tamil or Hindi into English | First |
+| D4 | Write in one style: Professional, Casual or Exact | First |
+| D5 | Never change the meaning, names, numbers or dates | First |
+| D6 | Only type. Never press Send, and never act as a command | First |
+| D7 | Let people choose the language they speak and the language it writes. English is the normal result | First |
+| D8 | Understand Tamil or Hindi mixed with English | First |
+| D9 | Add punctuation, and remove "um" and repeated words. The Exact style keeps every word | First |
+| D10 | Never type in a password box, or in another window if the person has moved away | First |
+| D11 | If there is no active cursor, keep the text ready to copy | First |
+| D12 | If translation fails, type nothing. Show the spoken words with **Copy** and **Try again** | First |
+
+*Approved Dec 30, 2026. The test for each one is in `SD_Argus/(2) Requirements.md`.*
 
 ### Chat
 | # | It must | Release |
 |---|---|---|
-| C1 | Answer questions and do the same tasks as voice | First |
+| C1 | Answer questions, and do the same 50 tasks as voice | First |
 | C2 | Show the plan, the result and an Undo button | First |
-| C3 | Fix bugs in a project folder and prove it with tests | Phase 23 |
+| C3 | Fix bugs in a project folder, and prove it with tests | Phase 23 |
 | C4 | Build a whole app from an idea, using cloud AI | Phase 27 |
+| C5 | Understand English, Tamil or Hindi, and answer in the same language | First |
+| C6 | Let people stop at any time and change the plan | First |
+| C7 | Wait for a click before a risky step | First |
+| C8 | Save conversations. First, people can open old ones again. Later, they can continue long coding work | First, then phase 22 |
+| C9 | Work only inside the folder the person chose | Phase 22 |
+| C10 | Show every changed file, with Keep or Undo | Phase 22 |
+| C11 | Make a short request complete, with at most six easy questions and skill files | Phase 24 |
+| C12 | Show useful extras in the plan, already selected and easy to remove | Phase 27 |
+| C13 | Offer cloud AI only for big jobs, and show the company, the files, the price and the limit | Phase 26 |
+| C14 | Say what was checked, and what was not | Phase 23 |
+
+*Approved Dec 30, 2026. The test for each one is in `SD_Argus/(2) Requirements.md`.*
 
 ### For everything
 | # | It must | Release |
@@ -118,6 +148,7 @@ This file says **what** we build, **for whom** and **why**. The screens are in `
 | A2 | Ask before anything risky (see section 6) | First |
 | A3 | Say "done" only after checking | First |
 | A4 | Work on Macs with 16 GB memory, and with 8 GB if our test passes | First |
+| A5 | Remember a person's choices, such as app or website, and not ask again. Never remember a yes for a risky step | First |
 
 ## 6. When Argus asks you first
 
@@ -226,10 +257,9 @@ These are goals. Nothing in the new version has been measured yet.
 
 ## 12. Still open
 
-1. What should people try first? My suggestion: **dictation**, because it is easy and useful in the first minute.
-2. Which exact 50 tasks?
-3. Dates. We set them after phase 4.
+1. What should people try first? Suggested: **dictation**, because it is easy and useful in the first minute.
+2. Dates. We set them after phase 4.
 
 ---
 
-*History: Dec 28, 2026, new plain version. The first draft is kept in `~/ARGUS 1.1/old/PRD_first_draft.md`. New today: a spoken yes for voice, a click for Chat, and an account only for cloud AI. Dec 29, 2026: the problem statement approved by the founder; sections 2 and 3 rewritten, and people who write reports added to the primary users. Voice starts only with "Hey Argus"; holding fn was removed. The product goal was approved and added to section 2, and the use cases to section 4. Section 10, the non-goals, was approved. The cloud is no longer only one company: "Cloud AI" can be OpenAI, Anthropic or maybe Google Gemini. The sixteen business rules were approved and added to section 7. The success metrics in section 9 were approved. D5, BR8 and section 8 were made more exact.*
+*History: Dec 28, 2026, new plain version. The first draft is kept in `~/ARGUS 1.1/old/PRD_first_draft.md`. New today: a spoken yes for voice, a click for Chat, and an account only for cloud AI. Dec 29, 2026: the problem statement approved by the founder; sections 2 and 3 rewritten, and people who write reports added to the primary users. Voice starts only with "Hey Argus"; holding fn was removed. The product goal was approved and added to section 2, and the use cases to section 4. Section 10, the non-goals, was approved. The cloud is no longer only one company: "Cloud AI" can be OpenAI, Anthropic or maybe Google Gemini. The sixteen business rules were approved and added to section 7. The success metrics in section 9 were approved. D5, BR8 and section 8 were made more exact. Dec 30, 2026: the twelve dictation requirements were approved, with a live preview in English. The sixteen voice control requirements were approved. The 50 tasks (in `SD_Argus/(2) Requirements.md`) and A5 were approved. The fourteen Chat requirements were approved.*

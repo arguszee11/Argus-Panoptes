@@ -43,7 +43,7 @@ Arun is writing a report and remembers a call at 5. Today he leaves the report, 
 
 - **Hey Argus is the weakest of the three problems.** One small task costs only a few seconds. It matters when it happens many times a day, or when hands are busy.
 - **Voice control alone is not special.** Other apps already do it. Argus can be different with Tamil and Hindi, offline, with a safety check. See `COMPETITORS.md`.
-- **Not proven yet.** This comes from the founder's own knowledge and Claude's draft for Hey Argus, not from user tests.
+- **Not proven yet.** This is based on our own knowledge, not on user tests.
 
 ---
 
