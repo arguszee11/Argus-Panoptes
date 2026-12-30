@@ -18,17 +18,22 @@ Read this fully at the start of every chat. Last updated Dec 30, 2026.
   - ✅ **Topic 8, Constraints:** approved Dec 29, 2026. Seven, CO1 to CO7, including: only Macs with an Apple chip (M1 or newer).
 - ✅ **Step 1 is finished.** Reviewed, and three small fixes made, Dec 29, 2026.
 - ✅ **One design folder (founder, Dec 30, 2026):** `SD_Argus`, once named `System design`. All design steps go there, for dictation, voice control and Chat together. No separate folders.
-- **Now: step 2, Requirements.** Written in `SD_Argus/(2) Requirements.md`. Order: dictation, voice control, Chat, everything, then NFR (how well) and safety.
+- **Step 2, Requirements.** Written in `SD_Argus/(2) Requirements.md`. Order: dictation, voice control, Chat, everything, then NFR (how well) and safety.
   - ✅ **Dictation:** D1 to D12 approved Dec 30, 2026. Also in `PRD.md` section 5. New: the live preview is in English, and if translation fails nothing is typed. The app flow page and its artifact are updated.
   - ✅ **Voice control:** V1 to V16 approved Dec 30, 2026. Also in `PRD.md` section 5.
   - ✅ **The 50 Mac tasks (V8), T1 to T50:** approved Dec 30, 2026. In the Requirements file. Includes Netflix and YouTube by name. T41, "Send the draft", needs a yes, so phase 16 (drafts only) must change in stage 2.
   - ✅ **A5, remember choices:** approved Dec 30, 2026. Asks "app or website?" once, then remembers. The newest choice wins. Never remembers a yes for a risky step. Saved only on the Mac, probably SQLite; decide in steps 3 and 9. The app flow needs a place in Settings for saved choices.
   - ✅ **Chat:** C1 to C14 approved Dec 30, 2026. Also in `PRD.md` section 5. Opening old conversations again (C8) moves into the first release, so phase 22 and phase 18 must change in stage 2.
   - ✅ **Everything:** A1 to A12 approved Dec 30, 2026. Also in `PRD.md` section 5. The app flow still needs a screen for the voice setup (A6).
-  - **Now: how well (NFR).** Draft N1 to N10 shown, waiting for a yes: N1 dictated text under 2 s after letting go, for up to 30 s of speech, N2 first preview words under 1 s, N3 voice result under 1.5 s after the silence, N4 quiet under 0.3 s, N5 stop under 0.5 s, N6 first spoken sound under 0.4 s, N7 memory at most 8 GB or 4 GB, N8 waiting for "Hey Argus" uses under 3% of one processor core, N9 three days without a crash, back in 5 s if a part fails, N10 the brain gets 95 of 100 right (85 on 8 GB).
-  - Then: safety and privacy, the last part of step 2.
+  - ✅ **How well (NFR):** N1 to N20 approved Dec 30, 2026. Also in `PRD.md` section 5. "Same words" applies to the Exact style (N11); Casual, Professional and translation keep the meaning (D5). All numbers are goals, to be corrected after the model tests.
+  - ✅ **Security and privacy:** S1 to S24 approved Dec 30, 2026. Also in `PRD.md` section 8.
+- ✅ **Step 2 is finished.** Reviewed Dec 30, 2026, with three fixes: S16 (an approved job may finish while the Mac is locked, no new orders), S11 (the history is deleted with the conversations), V8 (19 of 20 in English, 9 of 10 in Tamil and Hindi).
+- ✅ **Step 2 covers all seven framework points** (Dec 30, 2026): also edge cases X1 to X10, priority (11 Should, the rest Must), evidence, status (all Agreed), traceability and dependencies. D9 also adds paragraphs. **Always check the framework page's points before calling a step finished.**
+- ✅ **Acceptance checks, and safety and privacy rules, completed Dec 30, 2026:** each of the 50 tasks has its own "Done when" check, and part 6 starts with ten things that must never happen (also in `PRD.md` section 8). In chat, use the framework's own names ("Acceptance checks", "Safety and privacy rules").
+- **Now: step 3, Core entities.** Complete draft shown, waiting for a yes. After the yes, save it in `SD_Argus/(3) Core entities.md`. Core: E1 Conversation, E2 Request, E3 Plan, E4 Step, E5 Approval, E6 Dictation (temporary). Supporting: E7 Setting, E8 Saved choice, E9 Voice profile, E10 Undo copy, E11 Allowed action (the fixed list, S4), E12 Model, and later E13 Project (phase 22), E14 Expert guide (phase 24), E15 Account, E16 Cloud job, E17 Balance entry (phase 26). The draft has attributes, relationships, ownership and states. Main rules: an approval belongs to one exact step, is used once, and is not valid if the step changes; a model can never create an approval; a dictation never becomes a request; the history is the list of finished steps. Never saved: the sound, passwords. Undo copy limit: decide in step 4.
 - **For step 2:** the voice wait is really about 4 seconds, 2.5 of silence plus up to 1.5 for the work.
 - **Always show the technical name of the step in chat (founder, Dec 30, 2026)**, at the top of the message, next to the simple name. Example: "Step 2 of 10: Requirements → Non-functional requirements (NFR), how well Argus must work". Explain a new technical name in one line.
+- **Always do more, in every step (founder, Dec 30, 2026).** The first draft must already be complete: cover every point of the framework page, then look for real gaps beyond it (edge cases, dependencies, conflicts, risks). Don't wait until the founder asks "is that all?". Add only what is useful, never fill a list to make it long, and keep the words simple.
 - In lists and design files, **don't write who had an idea** (no "you", "founder" or "Claude" column). Only the requirement itself.
 - When explaining a new idea, the founder wants a short story or example. For saved lists they want a table.
 - **Founder's idea, Dec 29, 2026, to use in later steps:** one short sentence from a non-technical person must be enough. Argus makes the request complete (enhanced prompt) and uses skill files for coding, testing and other work, with local and cloud models. This is the same idea as expert guides. Suggested places: step 2 as requirements, step 5 in the data flow, step 8 to test that it helps, step 9 to write the files, and stage 2 to check if phase 24 must come earlier. It never applies to dictation.
@@ -106,7 +111,7 @@ Update this section whenever a step moves.
 ## 5. Still open (Claude's suggestions, not decided)
 
 1. What people try first. Suggested: dictation.
-2. Delete voice conversations after 30 days?
+2. ✅ Decided: conversations are deleted after 30 days, unless the person chooses longer (S20).
 3. ✅ Decided: the 50 tasks are in `SD_Argus/(2) Requirements.md`.
 4. Five separate main parts (helper, engine, model runner, chat app, server). The founder should first draw their own HLD by following "Hey Argus, open Notes".
 5. If a risk is unknown, Argus asks.

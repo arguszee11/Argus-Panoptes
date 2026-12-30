@@ -165,7 +165,7 @@ A business rule is always true, on every screen and in every version. If a featu
 |---|---|---|
 | **Dictation** | Messages people can send without changing them | 9 of 10 |
 | | Names, numbers or dates changed by mistake | 0 |
-| **Voice control** | Each everyday task works | 19 of 20 times |
+| **Voice control** | Each everyday task works | 19 of 20 times in English, 9 of 10 in Tamil and Hindi |
 | | Argus wakes up by mistake | At most once an hour |
 | | Time from the end of the silence to the result | Under 1.5 seconds |
 | **Safety and privacy** | Risky actions without a yes | 0 |

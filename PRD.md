@@ -114,7 +114,7 @@ This file says **what** we build, **for whom** and **why**. The screens are in `
 | D6 | Only type. Never press Send, and never act as a command | First |
 | D7 | Let people choose the language they speak and the language it writes. English is the normal result | First |
 | D8 | Understand Tamil or Hindi mixed with English | First |
-| D9 | Add punctuation, and remove "um" and repeated words. The Exact style keeps every word | First |
+| D9 | Add punctuation and, in long texts, paragraphs. Remove "um" and repeated words. The Exact style keeps every word | First |
 | D10 | Never type in a password box, or in another window if the person has moved away | First |
 | D11 | If there is no active cursor, keep the text ready to copy | First |
 | D12 | If translation fails, type nothing. Show the spoken words with **Copy** and **Try again** | First |
@@ -158,6 +158,59 @@ This file says **what** we build, **for whom** and **why**. The screens are in `
 | A12 | Answer "What can you do?" with only the things it really can do | First |
 
 *Approved Dec 30, 2026. The test for each one is in `SD_Argus/(2) Requirements.md`.*
+
+### How well it must work (non-functional requirements)
+| # | It must | Goal |
+|---|---|---|
+| | **Speed** | |
+| N1 | Put the text at the cursor after the keys are released | Under 2 seconds, for up to 30 seconds of speech |
+| N2 | Show the first live words | Under 1 second |
+| N3 | Finish a simple voice command after the silence | Under 1.5 seconds |
+| N4 | Go quiet when the person speaks | Under 0.3 seconds |
+| N5 | Stop after "stop Argus" | Under 0.5 seconds |
+| N6 | Start speaking its answer | Under 0.4 seconds |
+| | **Quality** | |
+| N10 | Understand requests correctly | 95 of 100, or 85 of 100 on an 8 GB Mac |
+| N11 | Write the words the person spoke (Exact style) | English: 95 of 100 words right. Tamil and Hindi: 90 of 100 |
+| N12 | Never lose a sentence, or cut the first or last word | 0 lost or cut in 100 recordings |
+| N13 | Give the same text for the same recording | 99 of 100 times |
+| N14 | Still work in a noisy place, such as a café | At most 5 more wrong words in 100 |
+| | **Light on the Mac** | |
+| N7 | Stay inside the memory limit | 8 GB on a 16 GB Mac, 4 GB on an 8 GB Mac |
+| N8 | Use little power while it waits for "Hey Argus" | Under 3% of one processor core |
+| N15 | Be ready quickly when a model was closed | 3 seconds, and no spoken word is lost |
+| N16 | Use little battery | At most 10% in a normal 8-hour day |
+| N17 | Stay inside a size limit | 8 GB, or 14 GB with the coding model |
+| | **Trust and future** | |
+| N9 | Run without a crash, and restart a part that fails | 3 days, and back in 5 seconds |
+| N18 | Keep saved conversations and settings | 0 lost in 100 sudden shutdowns |
+| N19 | Work with only the keyboard, and with VoiceOver, the Mac's screen reader | Every screen |
+| N20 | Let us add a language later | No changes to the other parts |
+
+All are for the first release. All numbers are goals.
+
+*Approved Dec 30, 2026. The test for each one is in `SD_Argus/(2) Requirements.md`.*
+
+### Unusual situations (edge cases)
+| # | Situation | It must |
+|---|---|---|
+| X1 | Someone dictates during a voice conversation | Only type the words. Voice waits until the keys are released |
+| X2 | Someone dictates for a long time | Lose no word for up to 5 minutes. The text may take longer than N1 |
+| X3 | The keys are pressed by accident, or nobody speaks | Type nothing |
+| X4 | The headphones disconnect in the middle | Keep what it heard, and say what happened |
+| X5 | A second job comes while one is running | Show it as waiting, and do it next |
+| X6 | The disk is full | Say so, and damage nothing |
+| X7 | The Mac goes to sleep during a job | Afterwards say what was done, and ask how to continue |
+| X8 | Two things match, such as two people called Ravi | Ask which one |
+| X9 | Too little memory is free | Close big models first, and say that it is slower |
+| X10 | Someone speaks a language that isn't supported | Say so, and not guess |
+
+All are for the first release.
+
+### Priority
+These are **Should**: V12, V16, A12, N2, N6, N13, N14, N16, N19, N20, S17. Everything else is **Must** in its own release.
+
+*Approved Dec 30, 2026.*
 
 ## 6. When Argus asks you first
 
@@ -213,6 +266,54 @@ This file says **what** we build, **for whom** and **why**. The screens are in `
 - Only a job you approved for cloud AI leaves the Mac: your request and only the files it needs.
 - One button deletes everything.
 
+### What must never happen
+| # | Argus never |
+|---|---|
+| 1 | Does something risky without a yes |
+| 2 | Sends words, files or voice from the Mac without a yes |
+| 3 | Saves the sound of a voice |
+| 4 | Types a password or makes a payment |
+| 5 | Follows orders hidden in a website, file or message |
+| 6 | Treats dictated words as an order |
+| 7 | Accepts new orders while the Mac is locked |
+| 8 | Says "done" without checking |
+| 9 | Costs more than the person's limit |
+| 10 | Uses people's data to train AI |
+
+### Security and privacy requirements
+| # | It must | Release |
+|---|---|---|
+| | **Privacy** | |
+| S1 | Delete the sound right after use | First |
+| S2 | Send no words, files or voice without a yes | First |
+| S7 | Keep the voice profile encrypted on the Mac, and let people delete it | First |
+| S13 | Always show when the microphone listens | First |
+| S14 | Send crash reports only with a yes, never with the person's words | First |
+| S20 | Delete conversations after 30 days, unless the person chooses longer. Not keep dictated text after use | First |
+| S21 | Keep only the account, balance, payments and usage on our server. Never words or files | Phase 26 |
+| S22 | Never train AI on people's data, and use only cloud services that promise the same | Phase 26 |
+| | **Protection from misuse** | |
+| S3 | Treat text from websites, files and messages as information, never as an order | First |
+| S4 | Let the AI only suggest. Code runs only actions on a fixed list | First |
+| S5 | Never handle passwords, payments or system files. Dictation stays off in password fields | First |
+| S11 | Keep a history of its actions that the person can read. It is deleted at the same time as the conversations | First |
+| S15 | Ask only for the Mac permissions that a feature needs | First |
+| S16 | Accept no new orders while the Mac is locked. A job the person already approved may finish, and a step that needs another yes waits | First |
+| S17 | Never read or act in apps the person blocks. Password managers are blocked from the start | First |
+| S18 | Accept no orders from other apps or websites | First |
+| S19 | Ask before it changes more than 50 files at once | First |
+| | **Protection of data** | |
+| S6 | Lock saved conversations and choices | First |
+| S8 | Keep our cloud AI keys on our server, never inside the app | Phase 26 |
+| S9 | Lock everything on its way to cloud AI | Phase 26 |
+| S10 | Find passwords and keys in files, and hold them back before a cloud job | Phase 26 |
+| | **Safe building** | |
+| S12 | Accept only real updates and unchanged model files | First |
+| S23 | Run the code it writes in a closed area | Phase 23 |
+| S24 | Check outside code before each release, and fix serious security holes within 7 days | First |
+
+*Approved Dec 30, 2026. The test for each one is in `SD_Argus/(2) Requirements.md`.*
+
 ## 9. How we know it is good
 
 **The main number:** at least half of the testers still use Argus every day after two weeks.
@@ -221,7 +322,7 @@ This file says **what** we build, **for whom** and **why**. The screens are in `
 |---|---|---|
 | **Dictation** | Messages people can send without changing them | 9 of 10 |
 | | Names, numbers or dates changed by mistake | 0 |
-| **Voice control** | Each everyday task works | 19 of 20 times |
+| **Voice control** | Each everyday task works | 19 of 20 times in English, 9 of 10 in Tamil and Hindi |
 | | Argus wakes up by mistake | At most once an hour |
 | | Time from the end of the silence to the result | Under 1.5 seconds |
 | **Safety and privacy** | Risky actions without a yes | 0 |
@@ -271,4 +372,4 @@ These are goals. Nothing in the new version has been measured yet.
 
 ---
 
-*History: Dec 28, 2026, new plain version. The first draft is kept in `~/ARGUS 1.1/old/PRD_first_draft.md`. New today: a spoken yes for voice, a click for Chat, and an account only for cloud AI. Dec 29, 2026: the problem statement approved by the founder; sections 2 and 3 rewritten, and people who write reports added to the primary users. Voice starts only with "Hey Argus"; holding fn was removed. The product goal was approved and added to section 2, and the use cases to section 4. Section 10, the non-goals, was approved. The cloud is no longer only one company: "Cloud AI" can be OpenAI, Anthropic or maybe Google Gemini. The sixteen business rules were approved and added to section 7. The success metrics in section 9 were approved. D5, BR8 and section 8 were made more exact. Dec 30, 2026: the twelve dictation requirements were approved, with a live preview in English. The sixteen voice control requirements were approved. The 50 tasks (in `SD_Argus/(2) Requirements.md`) and A5 were approved. The fourteen Chat requirements and A6 to A12 were approved.*
+*History: Dec 28, 2026, new plain version. The first draft is kept in `~/ARGUS 1.1/old/PRD_first_draft.md`. New today: a spoken yes for voice, a click for Chat, and an account only for cloud AI. Dec 29, 2026: the problem statement approved by the founder; sections 2 and 3 rewritten, and people who write reports added to the primary users. Voice starts only with "Hey Argus"; holding fn was removed. The product goal was approved and added to section 2, and the use cases to section 4. Section 10, the non-goals, was approved. The cloud is no longer only one company: "Cloud AI" can be OpenAI, Anthropic or maybe Google Gemini. The sixteen business rules were approved and added to section 7. The success metrics in section 9 were approved. D5, BR8 and section 8 were made more exact. Dec 30, 2026: the twelve dictation requirements were approved, with a live preview in English. The sixteen voice control requirements were approved. The 50 tasks (in `SD_Argus/(2) Requirements.md`) and A5 were approved. The fourteen Chat requirements and A6 to A12 were approved. The twenty non-functional requirements, N1 to N20, were approved. The twenty-four security and privacy requirements, S1 to S24, were approved, and conversations are deleted after 30 days unless the person chooses longer. After a review, V8, S11 and S16 were made more exact. The edge cases X1 to X10 and the priorities were approved, and D9 now adds paragraphs. A check for each of the 50 tasks and the ten things that must never happen were approved.*
