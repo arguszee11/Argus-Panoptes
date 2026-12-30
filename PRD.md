@@ -145,10 +145,19 @@ This file says **what** we build, **for whom** and **why**. The screens are in `
 | # | It must | Release |
 |---|---|---|
 | A1 | Work free, without internet and without an account | First |
-| A2 | Ask before anything risky (see section 6) | First |
+| A2 | Ask before anything risky | First |
 | A3 | Say "done" only after checking | First |
-| A4 | Work on Macs with 16 GB memory, and with 8 GB if our test passes | First |
+| A4 | Work on Macs with 16 GB of memory, and with 8 GB if our test passes | First |
 | A5 | Remember a person's choices, such as app or website, and not ask again. Never remember a yes for a risky step | First |
+| A6 | Guide the first start: language, permissions with a reason, download, voice setup | First |
+| A7 | Keep working when something is missing, such as the microphone or the internet | First |
+| A8 | After a crash, say what was done and ask how to continue. Never repeat a step by itself | First |
+| A9 | Update itself and keep all settings. Go back if the new version doesn't start | First |
+| A10 | Show all settings and saved choices in one place | First |
+| A11 | Delete all data with one button | First |
+| A12 | Answer "What can you do?" with only the things it really can do | First |
+
+*Approved Dec 30, 2026. The test for each one is in `SD_Argus/(2) Requirements.md`.*
 
 ## 6. When Argus asks you first
 
@@ -262,4 +271,4 @@ These are goals. Nothing in the new version has been measured yet.
 
 ---
 
-*History: Dec 28, 2026, new plain version. The first draft is kept in `~/ARGUS 1.1/old/PRD_first_draft.md`. New today: a spoken yes for voice, a click for Chat, and an account only for cloud AI. Dec 29, 2026: the problem statement approved by the founder; sections 2 and 3 rewritten, and people who write reports added to the primary users. Voice starts only with "Hey Argus"; holding fn was removed. The product goal was approved and added to section 2, and the use cases to section 4. Section 10, the non-goals, was approved. The cloud is no longer only one company: "Cloud AI" can be OpenAI, Anthropic or maybe Google Gemini. The sixteen business rules were approved and added to section 7. The success metrics in section 9 were approved. D5, BR8 and section 8 were made more exact. Dec 30, 2026: the twelve dictation requirements were approved, with a live preview in English. The sixteen voice control requirements were approved. The 50 tasks (in `SD_Argus/(2) Requirements.md`) and A5 were approved. The fourteen Chat requirements were approved.*
+*History: Dec 28, 2026, new plain version. The first draft is kept in `~/ARGUS 1.1/old/PRD_first_draft.md`. New today: a spoken yes for voice, a click for Chat, and an account only for cloud AI. Dec 29, 2026: the problem statement approved by the founder; sections 2 and 3 rewritten, and people who write reports added to the primary users. Voice starts only with "Hey Argus"; holding fn was removed. The product goal was approved and added to section 2, and the use cases to section 4. Section 10, the non-goals, was approved. The cloud is no longer only one company: "Cloud AI" can be OpenAI, Anthropic or maybe Google Gemini. The sixteen business rules were approved and added to section 7. The success metrics in section 9 were approved. D5, BR8 and section 8 were made more exact. Dec 30, 2026: the twelve dictation requirements were approved, with a live preview in English. The sixteen voice control requirements were approved. The 50 tasks (in `SD_Argus/(2) Requirements.md`) and A5 were approved. The fourteen Chat requirements and A6 to A12 were approved.*

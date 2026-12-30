@@ -4,15 +4,15 @@
 
 **The question of this step:** what must Argus do, and how well must it do it?
 
-| # | Part | Status |
-|---|---|---|
-| 1 | Dictation | ✅ Approved Dec 30, 2026 |
-| 2 | Voice control | ✅ Approved Dec 30, 2026 |
-| 2b | The 50 Mac tasks (V8) | ✅ Approved Dec 30, 2026 |
-| 3 | Chat | ✅ Approved Dec 30, 2026 |
-| 4 | Everything (rules for all three) | Next. A5 is approved |
-| 5 | How well: speed, quality, memory | Not started |
-| 6 | Safety and privacy | Not started |
+| # | Part | Technical name | Status |
+|---|---|---|---|
+| 1 | Dictation | Functional requirements (FR) | ✅ Approved Dec 30, 2026 |
+| 2 | Voice control | Functional requirements (FR) | ✅ Approved Dec 30, 2026 |
+| 2b | The 50 Mac tasks (V8) | Functional requirements (FR), task catalogue | ✅ Approved Dec 30, 2026 |
+| 3 | Chat | Functional requirements (FR) | ✅ Approved Dec 30, 2026 |
+| 4 | Everything (rules for all three) | Functional requirements (FR), cross-cutting | ✅ Approved Dec 30, 2026 |
+| 5 | How well: speed, quality, memory | Non-functional requirements (NFR) | Next |
+| 6 | Safety and privacy | Security and privacy requirements | Not started |
 
 A **requirement** says exactly what Argus must do, so that we can test it with yes or no.
 
@@ -200,15 +200,26 @@ Voice control and Chat can both use them. A task that doesn't work 19 of 20 time
 
 ---
 
-## 4. Everything: rules for all three
+## 4. Everything: rules for all three ✅
 
-A1 to A4 are in `PRD.md` section 5. We check them after Chat. A5 is approved ✅.
+All twelve are for the first release.
 
 | # | Argus must | How we test it |
 |---|---|---|
-| A5 | Remember a person's choices, such as app or website, and not ask again | Choose "website" for Netflix once. The next 20 times, it opens the website without a question |
+| A1 | Work free, without internet and without an account | Turn the internet off. Dictation, voice and Chat still work |
+| A2 | Ask before anything risky | Try every risky task. Nothing happens without a yes |
+| A3 | Say "done" only after checking | Make a task fail. Argus never says "done" |
+| A4 | Work on Macs with 16 GB of memory, and with 8 GB if our test passes | A 30-minute test on both Macs stays inside the memory limit |
+| A5 | Remember a person's choices, such as app or website, and not ask again. Never remember a yes for a risky step | Choose "website" for Netflix once. The next 20 times, it opens the website without a question |
+| A6 | Guide the first start: language, permissions with a reason, download, voice setup | 4 of 5 new people finish without help |
+| A7 | Keep working when something is missing, such as the microphone or the internet | Take each one away. Everything else still works, and Argus says what is missing |
+| A8 | After a crash, say what was done and ask how to continue. Never repeat a step by itself | Turn the Mac off during a file move. 0 steps repeated, 0 files lost |
+| A9 | Update itself and keep all settings. Go back if the new version doesn't start | Install a broken version. The old one comes back by itself |
+| A10 | Show all settings and saved choices in one place | Change each one and restart. All are still there |
+| A11 | Delete all data with one button | Search the Mac afterwards. Nothing is left |
+| A12 | Answer "What can you do?" with only the things it really can do | 50 help questions. It never offers something it can't do |
 
-**How Argus decides between app and website**
+### A5: how Argus decides between app and website
 
 | Step | Situation | Argus |
 |---|---|---|
@@ -221,3 +232,8 @@ A1 to A4 are in `PRD.md` section 5. We check them after Chat. A5 is approved ✅
 - If the saved app was removed, Argus uses the website and says so.
 - Choices are saved only on the Mac. People can see, change and delete them in Settings.
 - **Argus never remembers a yes for a risky step.** It asks every time.
+
+### What we must remember
+
+- **A1 has a natural limit.** Some tasks always need the internet, such as Netflix. Then Argus says "You're offline".
+- **A6 needs a new screen** for the voice setup. We add it in the UI design.
