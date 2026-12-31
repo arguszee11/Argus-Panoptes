@@ -2,6 +2,12 @@
 
 **Argus by Panoptes Inc** · System design, step 1 of 10 · Started Dec 29, 2026
 
+**What is it?** Product thinking is the first step of a system design. We decide why we build something and for whom, before we think about how.
+
+**What does it do?** It stops us from building the wrong product very well. Every later step must fit what we decide here.
+
+**Example:** Before Meena opened her salon, she decided who her customers are and what she offers. Only then did she buy chairs.
+
 **The question of this step:** why are we building this, and for whom?
 
 | # | Topic | Status |
@@ -21,6 +27,25 @@
 ---
 
 ## 1. Problem statement ✅
+
+**What is it?** A short text that says what is hard for people today.
+
+**What does it do?** It keeps us honest. If a feature doesn't make this problem smaller, we don't need it.
+
+**Example:** Priya thinks in Tamil, but must write to her manager in English.
+
+### The points explained
+
+| Point | What is it? | What does it do? |
+|---|---|---|
+| Main sentence | The whole problem in two sentences | Lets anyone understand why Argus exists |
+| Primary users | The people we build for first | Decides who wins when two groups want different things. Priya comes before a big company |
+| Secondary users | People who can also use it, but later | Keeps them in mind without making the first version bigger |
+| What is hard today | The exact moment that hurts | Shows where Argus must help: long typing, broken focus, no developer |
+| Why today's options aren't enough | What is missing in other tools | Shows why a new product makes sense |
+| Side problem | A smaller problem that comes with the main one | Explains why people add money once and use it slowly, with no subscription |
+
+### The design
 
 > People know what they want to say, do or build, but turning it into finished work on a computer takes too much time, typing or technical knowledge. It is even harder when they think in Tamil or Hindi and must write in English.
 
@@ -49,6 +74,22 @@ Arun is writing a report and remembers a call at 5. Today he leaves the report, 
 
 ## 2. Product goal ✅
 
+**What is it?** One clear picture of what will be better because of Argus.
+
+**What does it do?** It gives us a direction. When two ideas compete, we choose the one closer to the goal.
+
+**Example:** The problem is "Priya loses time with English mails". The goal is "Priya speaks, and the mail is ready".
+
+### The points explained
+
+| Point | What is it? | What does it do? |
+|---|---|---|
+| Dictation | Speaking instead of typing | Priya speaks Tamil, and clear English is at the cursor. She needs no second tab |
+| Hey Argus | Using the Mac with the voice | Arun sets a timer while his hands are full of dough |
+| Chat | Typing to Argus in normal words | Meena describes a job or an app idea, and Argus does the work |
+
+### The design
+
 > People say or type what they want in Tamil, Hindi or English, and get finished work on their computer. They need less typing, less switching between apps and no technical knowledge. Nothing risky happens without their yes.
 
 | Part | What gets better | Languages |
@@ -66,6 +107,28 @@ Arun is writing a report and remembers a call at 5. Today he leaves the report, 
 ---
 
 ## 3. Prioritized use cases ✅
+
+**What is it?** A **use case** is a short story of one person who uses Argus to get something done. **Prioritized** means the most important comes first.
+
+**What does it do?** It turns the goal into real situations, and tells us what to build first.
+
+**Example:** "Arun is cooking and asks for a recipe on YouTube" is a use case. "Good voice quality" is not.
+
+### The points explained
+
+| Point | What is it? | What does it do? |
+|---|---|---|
+| UC-D1 | Answering a message by speaking Tamil | Proves that translation and dictation work together |
+| UC-D2 | Writing a long text by speaking | Proves that dictation also works for reports, not only for short messages |
+| UC-D3 | Mixing two languages in one sentence | Proves that Argus understands how people really speak |
+| UC-V1 | Opening and searching a website by voice | Proves that voice works with busy hands |
+| UC-V2 | Setting a reminder during other work | Proves that a small task doesn't break the focus |
+| UC-V3 | Changing a Mac setting from far away | Proves that simple commands are quick |
+| UC-C1 | Tidying files by typing one sentence | Proves plan, result and Undo |
+| UC-C2 | Fixing a bug on the Mac | Proves that the free local AI can do coding work |
+| UC-C3 | Building a whole app from an idea | Proves that someone who can't code can get a working app |
+
+### The design
 
 **The order:** 1. Dictation → 2. Voice control (Hey Argus) → 3. Chat
 
@@ -96,6 +159,28 @@ Arun is writing a report and remembers a call at 5. Today he leaves the report, 
 
 ## 4. Explicit non-goals ✅
 
+**What is it?** A list of what we don't build, said clearly.
+
+**What does it do?** It protects us from doing too much. A good idea at the wrong time can still slow us down.
+
+**Example:** Meena's salon doesn't sell shoes, even if a customer asks.
+
+### The points explained
+
+| Point | What is it? | What does it do? |
+|---|---|---|
+| Windows version | Argus for another computer system | Waiting lets us make one version really good |
+| More languages | Eight languages for the second version | Waiting lets us test English, Tamil and Hindi properly |
+| Photo and video making | Creating pictures and films with AI | Leaving it out keeps Argus small enough for a Mac |
+| Clicking by looking at the screen | The AI looks at a picture of the screen and guesses where to click | Leaving it out avoids wrong clicks. Direct commands are safer |
+| Many AI helpers | Several AIs that work together as a team | Leaving it out keeps Argus easier to build and check |
+| Our own app store | A place where others offer add-ons | Leaving it out saves work until there are users |
+| Never presses Send | Dictation only writes | Priya always reads her message before it goes out |
+| Never types passwords or pays | Argus stays away from secrets and money | One mistake can't empty an account |
+| Never uses the cloud without a yes | Nothing leaves the Mac secretly | Makes the word "private" true |
+
+### The design
+
 **Not now, maybe later**
 
 | We don't build | Why |
@@ -124,7 +209,34 @@ Arun is writing a report and remembers a call at 5. Today he leaves the report, 
 
 ## 5. Business rules ✅
 
-A business rule is always true, on every screen and in every version. If a feature breaks a rule, we change the feature, not the rule.
+**What is it?** Rules that are always true, on every screen and in every version.
+
+**What does it do?** They protect the promises we make to people. If a feature breaks a rule, we change the feature.
+
+**Example:** "Everything that runs on the Mac is free" is true today and in every later version.
+
+### The points explained
+
+| Point | What is it? | What does it do? |
+|---|---|---|
+| BR1 | The free part of Argus | People can use dictation, voice and Chat on the Mac without paying |
+| BR2 | No sign-in for local work | Priya can start at once. Only cloud AI asks for an account |
+| BR3 | Prepaid money, no monthly bill | Meena adds $5 once and pays nothing in months she doesn't use it |
+| BR4 | A price before every cloud job | Nobody is surprised by a cost |
+| BR5 | A limit that the person sets | A job stops at $3 if the limit is $3 |
+| BR6 | A check of the cloud companies' rules | Protects us from being blocked after people have paid |
+| BR7 | No payment for our mistakes | If our server fails in the middle, Meena pays nothing |
+| BR8 | Privacy as a rule | Priya's messages stay on her Mac. Her voice is never saved |
+| BR9 | A yes before anything risky | Silence never deletes a file |
+| BR10 | Honest results | Argus looks if the file really moved before it says "done" |
+| BR11 | The company's name before the yes | Meena knows who receives her files |
+| BR12 | Money without an end date | $5 added today still works next year |
+| BR13 | Local work never depends on money or internet | Dictation works on a plane, with a balance of $0 |
+| BR14 | No cloud job at a loss | Keeps Panoptes alive when many people use it |
+| BR15 | The right to delete | One button removes everything |
+| BR16 | Extras are shown first, then built | Meena asks for a booking app. "Reminder messages" is already selected, and she can remove it |
+
+### The design
 
 | # | Rule |
 |---|---|
@@ -159,6 +271,28 @@ A business rule is always true, on every screen and in every version. If a featu
 
 ## 6. Success metrics ✅
 
+**What is it?** Numbers that show if Argus really helps.
+
+**What does it do?** They replace "I think it's good" with facts we can check.
+
+**Example:** "People like it" is a feeling. "Half of the testers still use it every day after two weeks" is a metric.
+
+### The points explained
+
+| Point | What is it? | What does it do? |
+|---|---|---|
+| Main number | Daily use after two weeks | Shows if Argus became a habit, or was only tried once |
+| Messages sent without changes | Quality of dictation | Shows if Priya can trust the text |
+| Names, numbers or dates changed | The worst mistakes in dictation | One wrong date can ruin a meeting, so the goal is 0 |
+| Each everyday task works | Reliability of voice | Shows if Arun can count on it |
+| Wakes up by mistake | False starts | Shows if Argus disturbs people |
+| Time to the result | Speed of voice | Shows if it feels quick |
+| Risky actions without a yes | Safety | Must be 0, or we don't release |
+| Words leaving the Mac without a yes | Privacy | Must be 0, or we don't release |
+| People who get a working app | Success of Chat for people who can't code | Shows if Meena really gets her app |
+
+### The design
+
 **The main number:** at least half of the testers still use Argus every day after two weeks.
 
 | | We measure | Goal |
@@ -184,7 +318,26 @@ A business rule is always true, on every screen and in every version. If a featu
 
 ## 7. Assumptions ✅
 
-An assumption is something we believe but have not proved yet. We check it before we build too much on it.
+**What is it?** Things we believe, but have not proved yet.
+
+**What does it do?** They show us where we could be wrong, so we test those things early.
+
+**Example:** We believe that the AI models on a Mac are good enough. Until we test them, it is only a belief.
+
+### The points explained
+
+| Point | What is it? | What does it do? |
+|---|---|---|
+| AS1 | A belief about the AI models | If it is true, Argus can be free, local and quick |
+| AS2 | A belief about better wording | If it is true, people can use Professional and Casual without fear |
+| AS3 | A belief about the wake word | If it is true, voice needs no key |
+| AS4 | A belief about small Macs | If it is true, many more people can use Argus |
+| AS5 | A belief about languages | If it is true, our first winning point is strong |
+| AS6 | A belief about offices | If it is true, people use dictation at work, not only at home |
+| AS7 | A belief about money | If it is true, Argus can earn its living |
+| AS8 | A belief about the cloud companies | If it is true, we may sell jobs that use their AI |
+
+### The design
 
 | # | We believe | Example | If we are wrong | How we check |
 |---|---|---|---|---|
@@ -221,7 +374,25 @@ An assumption is something we believe but have not proved yet. We check it befor
 
 ## 8. Constraints ✅
 
-A constraint is a limit we can't change, so we design around it.
+**What is it?** Limits that we can't change.
+
+**What does it do?** They tell us what the design must fit into, before we start.
+
+**Example:** A Mac with 8 GB of memory doesn't get more memory because we want it.
+
+### The points explained
+
+| Point | What is it? | What does it do? |
+|---|---|---|
+| CO1 | A limit on working space. **Memory** is like a desk: only so much fits on it | Makes the models take turns |
+| CO2 | Apple decides what apps may do | Makes us ask for the microphone and explain why |
+| CO3 | Older Intel Macs can't run Argus | Saves people from a 6 GB download that would not work |
+| CO4 | Each AI model comes with a **licence**, its rules of use | Keeps us from selling something we are not allowed to sell |
+| CO5 | The models are big files | Makes us show the size and allow a pause |
+| CO6 | Other companies set their own prices | Makes us build Argus so that we can change company |
+| CO7 | One person can finish only one thing at a time | Makes every phase small and complete |
+
+### The design
 
 | # | The limit | What it means for our design |
 |---|---|---|
@@ -237,7 +408,21 @@ A constraint is a limit we can't change, so we design around it.
 
 ## Extra: Winning points ✅
 
-Reasons to choose Argus over another app.
+**What is it?** The reasons why someone chooses Argus and not another app.
+
+**What does it do?** They tell us what we must do better than everyone else.
+
+**Example:** Two salons on one street: people choose the one that does something special.
+
+### The points explained
+
+| Point | What is it? | What does it do? |
+|---|---|---|
+| 1 | Speaking three languages, with English as the result | Priya saves the step of translating |
+| 2 | Prepaid money | Meena isn't paying for months she doesn't use |
+| 3 | Work on the Mac itself | A person with private client data can use Argus with less worry |
+
+### The design
 
 | # | Winning point | What we must remember |
 |---|---|---|
