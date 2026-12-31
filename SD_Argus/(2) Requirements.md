@@ -449,8 +449,8 @@ All twenty are for the first release.
 | N7 | Memory budget | Stay inside the memory limit | 8 GB on a 16 GB Mac, 4 GB on an 8 GB Mac | Use it for 30 minutes on both Macs, and note the highest value |
 | N8 | Idle CPU usage | Use little power while it waits for "Hey Argus" | Under 3% of one processor core | Wait for one hour and take the average |
 | N15 | Cold start | Be ready quickly when a model was closed | 3 seconds, and no spoken word is lost | Close the models, then speak at once |
-| N16 | Battery use | Use little battery | At most 10% in a normal 8-hour day | The same working day with and without Argus |
-| N17 | Disk space | Stay inside a size limit | 8 GB, or 14 GB with the coding model | Measure all Argus files after the setup |
+| N16 | Battery use | Use little battery | At most 10% in a normal 8-hour day with 100 uses, without coding | The same working day with and without Argus |
+| N17 | Disk space | Stay inside a size limit | 8 GB, or 14 GB with the coding model. The short time of a model update doesn't count | Measure all Argus files after the setup |
 | | **Trust and future** | | | |
 | N9 | Reliability and recovery | Run without a crash, and restart a part that fails | 3 days, and back in 5 seconds | Run for 3 days. Then stop each part on purpose |
 | N18 | Durability | Keep saved conversations and settings | 0 lost in 100 sudden shutdowns | Force it to close 100 times while it saves |

@@ -89,7 +89,7 @@
 | E7 | Setting | A choice in Settings | Name and value, such as "style: Professional" | Until changed | First |
 | E8 | Saved choice | An answer that Argus remembers | Thing and choice, such as "Netflix: website" | Until changed or deleted | First |
 | E9 | Voice profile | The pattern of the person's voice | Encrypted pattern, date | Until deleted | First |
-| E10 | Undo copy | What is needed to put something back | Which step, how it was before, delete date | Open: decide in step 4 | First |
+| E10 | Undo copy | What is needed to put something back | Which step, how it was before, delete date | 30 days, or until 1 GB is full. Then the oldest go first (K4) | First |
 | E11 | Allowed action | One action on the fixed list (S4) | Name, risk level, can it be undone | With the app version | First |
 | E12 | Model | One AI model on the Mac | Name, job, version, size, is it unchanged | Until replaced | First |
 | E13 | Project | A folder the person chose for coding | Folder, name, last use | Until removed | Phase 22 |
