@@ -2,7 +2,7 @@
 
 **Argus by Panoptes Inc** · System design, step 5 of 10 · Started Dec 31, 2026
 
-🟦 **Draft. Not approved yet.**
+✅ **Step 5 is finished.** Approved Dec 31, 2026.
 
 **What is it?** Data flow means following one request from the first word to the result, and seeing where the information goes.
 
@@ -14,10 +14,10 @@
 
 | # | Topic | Status |
 |---|---|---|
-| 1 | Critical journeys | 🟦 Draft |
-| 2 | Sequence diagrams | 🟦 Draft |
-| 3 | Failure paths | 🟦 Draft |
-| Extra | Where the data goes, and rules F1 to F10 | 🟦 Draft |
+| 1 | Critical journeys | ✅ Approved Dec 31, 2026 |
+| 2 | Sequence diagrams | ✅ Approved Dec 31, 2026 |
+| 3 | Failure paths | ✅ Approved Dec 31, 2026 |
+| Extra | How Argus reaches people (CDN), where the data goes, and rules F1 to F10 | ✅ Approved Dec 31, 2026 |
 
 **The parts in this file have simple names.** They are jobs, not yet the real parts of our software. We draw those in step 6 (HLD).
 
@@ -32,7 +32,7 @@
 | Database | Keeps conversations, plans and choices | Mac |
 | Our server | Account, balance, and passing cloud jobs on | Internet |
 | Cloud AI | The AI of another company, for big jobs | Internet |
-| CDN | Gives out the downloads | Internet |
+| CDN | Many computers that hold copies of our app and models, and give them to people | Internet |
 | Payment company | Takes the card payment | Internet |
 
 ---
@@ -59,6 +59,10 @@
 | J8 First start | Priya installs Argus. | The first impression. If it fails, people never come back |
 | J9 Update | A new version of Argus comes out. | Reaches every person, so a mistake here is very big |
 | J10 Delete everything | Someone sells their Mac. | Keeps our privacy promise |
+| J11 Publish a new version | We added a new feature and want everybody to have it. | The way from our computer to people. It must be safe, because one mistake reaches everybody |
+| J12 Create an account and sign in | Meena wants cloud AI for the first time. | Needed only before the first cloud job. It must be safe, because money belongs to it |
+| J13 Continue after a crash | The Mac turns off while Argus moves 23 files. | Proves that a crash never loses or repeats work |
+| J14 Fix a bug in a project | Karthik says that his login page shows an error. | Shows how the bigger local model works without leaving the Mac |
 
 ### The design
 
@@ -74,6 +78,10 @@
 | J8 | First start | First release | Only the CDN |
 | J9 | Update | First release | Only the update check and the CDN |
 | J10 | Delete everything | First release | Only if there is an account |
+| J11 | Publish a new version | First release | Only the version list |
+| J12 | Create an account and sign in | Phase 26 | **Yes** |
+| J13 | Continue after a crash | First release | No |
+| J14 | Fix a bug in a project | Phases 22 and 23 | No |
 
 ---
 
@@ -264,6 +272,123 @@ Person → Yes → Mac database, Voice profile, Undo copies, Models → Our serv
 | 2 | Argus → Mac | Conversations, choices, voice profile, Undo copies and models are deleted | A file is in use: close it and try again |
 | 3 | Argus → Our server | If there is an account: delete it too. Warn first if money is left | No internet: say that the account still exists, and how to finish |
 | 4 | Argus → Check | Is anything left on the Mac? | Something is left: say what and where |
+
+### J11: Publish a new version
+
+**The story:** We added a new feature and want everybody to have it.
+
+```
+Our code → Build → Tests → Our signature → Apple's check → File store → CDN → Version list → People's Macs
+```
+
+| # | Arrow | What travels, or happens | If it fails |
+|---|---|---|---|
+| 1 | Our code → Build | The code becomes one app file that a Mac can open | It can't be built: nothing is published |
+| 2 | Build → Tests | All tests run on the new file | One fails: stop here |
+| 3 | Tests → Our signature | We sign the file. The technical name is **code signing** | No signature: people's Macs refuse the file |
+| 4 | Our signature → Apple's check | Apple looks for harmful code. The technical name is **notarization** | Apple refuses: repair it and send it again |
+| 5 | Apple's check → File store | We upload the finished file once | The upload breaks: upload again. People still get the old version |
+| 6 | File store → CDN | Copies go to many computers around the world | One of them fails: the next one answers |
+| 7 | CDN → Version list | Only now our server says "version 1.2 is ready" | Said too early: people would find no file. So this step is always the last one before people |
+| 8 | Version list → 5 of 100 people | A small group gets it first | Many failed starts: we stop, and the others never get it |
+| 9 | Version list → Everybody | The rest, spread over 24 hours (K14) | A bad version: the old one comes back on each Mac (A9) |
+
+### J12: Create an account and sign in
+
+**The story:** Meena wants cloud AI for the first time.
+
+```
+Meena → Our server → Email or sign-in company → Our server → Mac
+```
+
+| # | Arrow | What travels, or happens | If it fails |
+|---|---|---|---|
+| 1 | Meena → Our server | Her email address | No internet: say so. Local work continues |
+| 2 | Our server → Meena | A way to prove that it is her, for example a code by email | It doesn't arrive: send a new one. The old one is no longer valid |
+| 3 | Meena → Our server | The code | Wrong many times: wait before the next try |
+| 4 | Our server → Mac | A digital key that shows she is signed in | The key gets lost or stolen: she can sign out all Macs |
+| 5 | Mac → Safe place | The key is kept in the Mac's own safe, called **Keychain** | It can't be saved: ask her to sign in again next time |
+
+### J13: Continue after a crash
+
+**The story:** The Mac turns off while Argus moves 23 files.
+
+```
+Start → Database → Check → Arun → Hands
+```
+
+| # | Arrow | What travels, or happens | If it fails |
+|---|---|---|---|
+| 1 | Start → Database | Is there a step that started, but didn't end? (F1) | The database is damaged: use the last good copy, and say so |
+| 2 | Database → Check | Which files were already moved? | It isn't clear: treat the step as not finished, and show the files |
+| 3 | Check → Arun | "15 of 23 files are moved. Continue, undo or leave it?" | No answer: do nothing |
+| 4 | Arun → Hands | Only the 8 files that are left | The step was risky: the old yes is used up, so ask again |
+
+### J14: Fix a bug in a project
+
+**The story:** Karthik says that his login page shows an error.
+
+```
+Karthik → Project folder → Coding model → Safety check → Closed area → Tests → Karthik
+```
+
+| # | Arrow | What travels, or happens | If it fails |
+|---|---|---|---|
+| 1 | Karthik → Project folder | The error, and the folder he chose | A file outside the folder: refuse (C9) |
+| 2 | Brain → Coding model | The brain closes, and the coding model opens (K1) | Too little memory: say so, and offer cloud AI with a price |
+| 3 | Coding model → Safety check | The suggested changes to the files | A change outside the project: refuse |
+| 4 | Safety check → Undo copy | The old files are saved before the change | No space for the copy: ask before going on (K4) |
+| 5 | Changed files → Closed area | The tests run there (S23) | They never end: stop them after a time limit (F3) |
+| 6 | Tests → Coding model | What failed | It fails three times: stop, and say honestly what was tried |
+| 7 | Tests → Karthik | Every changed file, with Keep or Undo, and what was not checked (C14) | He chooses nothing: the changes stay marked as open |
+
+---
+
+## Extra: How Argus reaches people (CDN)
+
+**What is it?** A **CDN** (content delivery network) is many computers around the world that hold copies of our files.
+
+**What does it do?** It gives the files to people quickly, so our own server doesn't have to. People never see it. They only press Download, or get an update.
+
+**Example:** A book is printed once in Chennai. Copies go to shops in every city. Someone in Delhi buys it in Delhi, not in Chennai. The CDN is all the shops together.
+
+### The points explained
+
+| Point | What is it? | What does it do? |
+|---|---|---|
+| File store | One place on the internet where we upload each finished file once | It is the printing house: the original is here |
+| CDN | Copies of these files, close to the people | It is the shops: fast, and enough for many people at once |
+| Version list | A very small list on our server: "The newest version is 1.2" | Tells each Argus if there is something new |
+| Our website | The page with the Download button | The button takes the file from the CDN |
+| Mac App Store | Apple's shop for apps | Another way to give out apps. We don't plan to use it, see below |
+
+### The design
+
+| | First install | Update |
+|---|---|---|
+| Who starts it | The person presses Download on our website | Argus itself asks the version list once a day |
+| What comes from the CDN | The app, then the AI models | Only the app, or only what changed. The models stay |
+| Size | about 0.5 GB, then about 5.5 GB | about 0.05 to 0.5 GB |
+| What the person sees | A normal Mac install, then a progress bar | "A new version is ready", after a restart of Argus |
+
+**What goes through the CDN, and what never does**
+
+| Through the CDN | Never through the CDN |
+|---|---|
+| The app, the AI models, updates | Words, files, voice, accounts, payments |
+
+The files on the CDN are the same for everybody and not secret. Private data is never the same for two people, so it never belongs there.
+
+**Why not the Mac App Store?**
+
+| | Our website and a CDN | Mac App Store |
+|---|---|---|
+| Control of other apps, such as typing into Slack | Possible, after the person allows it | Apps there must stay in a closed area, so most of Argus would probably not be allowed |
+| Updates | We decide when | Apple checks each version first |
+| Does Apple check for harmful code? | Yes, automatically (notarization) | Yes, and Apple also reviews the app |
+| Trust and being found | People must find our website | Easier. People know the shop |
+
+Phase 8 already plans the way through our website. Before we build it, we check Apple's newest rules again.
 
 ---
 
