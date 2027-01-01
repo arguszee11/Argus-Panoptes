@@ -1,6 +1,6 @@
 # CLAUDE.md: Argus by Panoptes Inc (the real product)
 
-Read this fully at the start of every chat. Last updated Dec 30, 2026.
+Read this fully at the start of every chat. Last updated Jan 1, 2027.
 
 ## 1. Where we are and what comes next
 
@@ -34,7 +34,7 @@ Read this fully at the start of every chat. Last updated Dec 30, 2026.
 - ✅ **Step 4, Capacity estimation, is finished.** Approved Dec 31, 2026. In `SD_Argus/(4) Capacity.md`: for 100, 10,000 and 1,000,000 MAU, server and Mac, what breaks first, and rules K1 to K20. It also decided: Undo for 30 days or until 1 GB is full (K4, E10), N16 (100 uses, no coding) and N17 (a model update doesn't count). Most numbers are guesses until the model test.
 - **Capacity means estimating the whole system, also the server (founder, Dec 31, 2026)**, so that it doesn't crash. In all later steps too, design the server side and not only the Mac.
 - ✅ **Step 5, Data flow, is finished.** Approved Dec 31, 2026. In `SD_Argus/(5) Data flow.md`: fourteen journeys J1 to J14 with every arrow and its failure path, how Argus reaches people (our website, file store and CDN, not the Mac App Store, as in phase 8), a map of where private data goes, and rules F1 to F10.
-- **Now: the checkpoint, test the AI models,** before step 6. Draft in `SD_Argus/(5b) Checkpoint, test the AI models.md`, waiting for a yes: four rounds, tests M1 to M16, and what green, yellow and red mean. Round 1 (the brain) needs three downloads, 6.2 GB, by the founder. The commands are in `~/ARGUS 1.1/TEST_PLAN.md` section 4, and their versions were checked online Dec 31, 2026. They use the tools already installed in `~/Argus V1 Prototype/engine`. Qwen3-4B, Parakeet and Kokoro are already on the Mac. After the yes and the downloads: write the exam (250 sentences) and a small test program, show the plan first. Don't write product code.
+- **Now: the checkpoint, test the AI models,** before step 6. In `SD_Argus/(5b) Checkpoint, test the AI models.md`. ✅ **Test plan approved Jan 1, 2027:** four rounds, tests M1 to M16, and what green, yellow and red mean. All tests live in a **new folder, `~/Argus Model Tests`** (founder, Jan 1, 2027), not in the prototype and not in this project. Round 1 (the brain): the three models are downloaded and complete in `~/Library/Application Support/Argus/models/test`, and `qwen3-4b` was already in `models`. The exam is written: 250 sentences in `~/Argus Model Tests/exam` (`Exam.md` to read, `exam.jsonl` and `actions.json` for the program). **Next:** a yes to the plan for the test program (end of the 5b file), then write it, run Round 1 and show the results. Never use exam sentences as examples in the instruction for the models. Don't write product code.
 - **For step 2:** the voice wait is really about 4 seconds, 2.5 of silence plus up to 1.5 for the work.
 - **Always show the technical name of the step in chat (founder, Dec 30, 2026)**, at the top of the message, next to the simple name. Example: "Step 2 of 10: Requirements → Non-functional requirements (NFR), how well Argus must work". Explain a new technical name in one line.
 - **Always do more, in every step (founder, Dec 30, 2026).** The first draft must already be complete: cover every point of the framework page, then look for real gaps beyond it (edge cases, dependencies, conflicts, risks). Don't wait until the founder asks "is that all?". Add only what is useful, never fill a list to make it long, and keep the words simple.
@@ -89,7 +89,7 @@ Update this section whenever a step moves.
 **How we work (Dec 29, 2026)**
 - No new user interviews now. The founder already has data and will share it.
 - Claude does the competitor research: `COMPETITORS.md`.
-- The AI models are tested before HLD. The founder downloads them; Claude gives the commands and sizes. This uses parts of phases 2 to 4, so match those phases afterwards.
+- The AI models are tested before HLD. The founder downloads them; Claude gives the commands and sizes. The tests are in `~/Argus Model Tests`. This uses parts of phases 2 to 4, so match those phases afterwards.
 - The founder is the only person on the team. Don't raise time, money or how to find the first users again unless they ask.
 
 **Hey Argus**

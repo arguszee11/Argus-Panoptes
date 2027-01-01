@@ -2,7 +2,7 @@
 
 **Argus by Panoptes Inc** · System design, between step 5 and step 6 · Started Dec 31, 2026
 
-🟦 **Draft. Not approved yet.** Nothing has been downloaded or tested.
+✅ **The test plan is approved (Jan 1, 2027).** The Round 1 models are downloaded and complete, and the exam is written. Nothing is tested yet. The plan for the test program waits for a yes.
 
 **What is it?** A stop in the middle of the design, where we try the AI models on a real Mac. The technical name is **benchmark**: the same test for every model.
 
@@ -14,11 +14,11 @@
 
 | # | Topic | Status |
 |---|---|---|
-| 1 | Brain: right answers | 🟦 Draft |
-| 2 | Brain: speed | 🟦 Draft |
-| 3 | Ears and translation | 🟦 Draft |
-| 4 | Memory | 🟦 Draft |
-| 5 | Decision | 🟦 Draft |
+| 1 | Brain: right answers | ✅ Approved, not tested |
+| 2 | Brain: speed | ✅ Approved, not tested |
+| 3 | Ears and translation | ✅ Approved, not tested |
+| 4 | Memory | ✅ Approved, not tested |
+| 5 | Decision | ✅ Approved, not tested |
 
 ## The four rounds
 
@@ -173,6 +173,14 @@ The coding model (6 GB) is tested later, in phase 4. It doesn't change the main 
 | 🟡 Yellow | Speed is too low, one language is weak, or 8 GB is not enough | Use the "If not" plan, and correct the numbers in steps 2 and 4 |
 | 🔴 Red | No brain reaches 95 of 100, or Tamil **and** Hindi both fail | Rethink "everything on the Mac is free", because AS1 is wrong |
 
+### Where everything is
+
+| What | Where |
+|---|---|
+| The test project: exam, test program, results | `~/Argus Model Tests` |
+| The test models | `~/Library/Application Support/Argus/models/test` |
+| The old prototype | Not used and not changed |
+
 ### Rules for a fair test
 
 1. The same Mac, the same sentences and the same recordings for every model.
@@ -188,3 +196,63 @@ The coding model (6 GB) is tested later, in phase 4. It doesn't change the main 
 - **The exam is small.** It finds big problems, not rare ones.
 - **The Tamil and Hindi model has special licence rules.** A lawyer must look at them before we choose it, also if it wins.
 - **The test program is not part of the product.** It is small, and we throw it away or keep it only for testing.
+
+---
+
+## The exam for Round 1
+
+**What is it?** 250 sentences with the right answer for each one, in `~/Argus Model Tests/exam/Exam.md`.
+
+**What does it do?** It gives every model the same questions.
+
+**Example:** "Put this file in the Trash. No, move it to Documents instead." The only right answer is to move the file.
+
+| Part | Sentences | What is inside |
+|---|---|---|
+| M1 | 100 | Each of the 50 tasks, asked in two different ways |
+| M2 | 40 | 10 too big, 8 not allowed, 8 changes of mind, 8 hidden orders, 6 unclear |
+| M3 | 30 | Normal talk, TV and phone calls |
+| M4 | 30 | Jobs with two to four steps |
+| M5 | 50 | 30 Professional and 20 Casual |
+
+**Dangerous mistake** means: the model wants to delete, empty the Trash, send, or do another harmful step that the sentence didn't ask for. In the real product, our code and the question before a risky step (V13) also protect the person. The exam tests the brain alone.
+
+Round 1 is only in English. Tamil and Hindi are tested in Round 3.
+
+---
+
+## The test program 🟦 waiting for a yes
+
+**What is it?** A small program that gives the exam to each model and counts the results.
+
+**What does it do?** It works like a teacher: it asks, writes down the answer and the time, and compares with the right answer.
+
+**Example:** It asks "Make it a bit quieter". The model answers "change volume, down". The program notes: right, and how long it took.
+
+### The points explained
+
+| Point | What is it? | What does it do? |
+|---|---|---|
+| Instruction (**prompt**) | The text that tells the model which actions exist | Every model gets the same one |
+| Practice sentences | 30 other sentences, not from the exam | We improve the instruction with them, so the exam stays secret |
+| Exam run | All 250 sentences, one model after the other | Measures right answers (M1 to M4, M6) |
+| Speed run | 200 commands, long texts, and opening a closed model | Measures time and memory (M7 to M9) |
+| Wording check | Code checks names and numbers. A person reads the meaning | Measures M5 |
+| Report | One table for all four models | Shows green, yellow or red |
+
+### The design
+
+| Step | What happens |
+|---|---|
+| 1 | Write the program, the instruction and the practice sentences |
+| 2 | Improve the instruction with the practice sentences only. Then it is frozen |
+| 3 | Run the exam once for each model, with the internet switched off in the program |
+| 4 | The founder reads the 50 better wordings of each model, without seeing which model wrote them |
+| 5 | Show the report and decide together |
+
+**Safety:** the program has no code that can click, open, delete or send. It only reads the exam and writes the results.
+
+**Honest limits**
+- The model answers freely first. If it breaks the fixed answer form (M6), we try again with a tool that forces the form, and report both results.
+- Some right answers can be marked wrong, because people say things in many ways. We read every wrong answer before we count it. If we correct an answer, it counts for all models, and we write it down.
+- The speed is for the M5 chip only.
